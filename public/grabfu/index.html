@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GrabFu《不搶武德》</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="viewport">
+    <div id="game-frame">
+      <canvas id="unity-canvas" width="960" height="540" tabindex="0" aria-label="GrabFu 遊戲畫面"></canvas>
+      <div id="loading" role="status">
+        <div class="ld-pattern" aria-hidden="true"></div>
+        <div class="ld-title">
+          <img class="ld-halo" src="img/halo.webp" alt="" aria-hidden="true">
+          <img class="ld-logo" src="img/logo.webp" alt="GrabFu">
+        </div>
+        <div id="progress" class="ld-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <img class="ld-frame" src="img/bar_frame.webp" alt="" aria-hidden="true">
+          <img class="ld-fill" src="img/bar_main.webp" alt="" aria-hidden="true">
+        </div>
+        <span id="loading-text" data-i18n="loading">正在準備擂台…</span>
+        <div id="offline-card" hidden>
+          <div class="oc-buttons">
+            <button id="offline-play" type="button" data-i18n="playNow">開始遊戲</button>
+            <button id="offline-prepare" type="button" data-i18n="offlinePrepare">準備離線遊玩</button>
+          </div>
+          <p id="offline-note" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <button id="fill-window" type="button" hidden>
+    <span class="fw-icon" aria-hidden="true">⤢</span>
+    <span><b data-i18n="fillTitle">撐滿畫面玩</b><small data-i18n="fillSub">在新分頁重新開啟</small></span>
+  </button>
+  <div id="rotate" role="status">
+    <span class="phone" aria-hidden="true">↻</span>
+    <strong data-i18n="rotateTitle">請將手機橫放</strong>
+    <p data-i18n="rotateWhy">橫向畫面才能看清六格佈陣。</p>
+    <p data-i18n="rotateTimer">對戰中轉向時，倒數仍會繼續。</p>
+    <div class="lock-hint">
+      <b data-i18n="lockTitle">已經橫放還是看到這頁？</b>
+      <span data-i18n="lockBody">請到手機設定關閉「直向鎖定」，或打開「自動旋轉」。</span>
+    </div>
+  </div>
+  <script src="viewport.js"></script>
+  <script src="offline.js"></script>
+  <script>
+    const canvas = document.getElementById("unity-canvas");
+    const loading = document.getElementById("loading");
+    const loadingText = document.getElementById("loading-text");
+    const progressBar = document.getElementById("progress");
+    const buildUrl = "Build";
+    const config = {
+      arguments: [],
+      dataUrl: buildUrl + "/WebGLSite.data.unityweb",
+      frameworkUrl: buildUrl + "/WebGLSite.framework.js.unityweb",
+      codeUrl: buildUrl + "/WebGLSite.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Mustaverse Digital",
+      productName: "GrabFu",
+      productVersion: "1.0.1",
+      // 高 DPI 裝置以兩倍渲染兼顧文字清晰度與 GPU／記憶體負擔。
+      // 觸控裝置（手機、平板）GPU 較弱，上限降到 1.5：要畫的像素約少四成，戰鬥較不頓。
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, window.grabfuTouchDevice ? 1.5 : 2),
+      showBanner: (message, type) => {
+        if (type === "error") showLoadError(message);
+        else console.warn(message);
+      },
+      // iPhone 解不開某個音檔時，Unity 會把它當成致命錯誤跳整頁警告；其實只是那個音效沒聲音，遊戲照跑。
+      // 回傳 true 就不跳警告，其他錯誤照舊。
+      errorHandler: (message) => {
+        if (!/EncodingError|Decoding failed|Unable to decode audio/i.test(String(message))) return false;
+        console.warn("[音訊解碼失敗，略過] " + message);
+        return true;
+      }
+    };
+    let loadFailed = false;
+    function setProgress(value) {
+      if (loadFailed) return;
+      const percent = Math.round(value * 100);
+      loading.style.setProperty("--p", value);
+      progressBar.setAttribute("aria-valuenow", percent);
+      // Unity 的進度只算到下載完；約 90% 之後是瀏覽器編譯與啟動，數字不會再動，改顯示等待文案。
+      loadingText.textContent = value < 0.9 ? grabfuText("loading") + " " + percent + "%" : grabfuText("warmup");
+    }
+    function showLoadError(message) {
+      loadFailed = true;
+      loading.hidden = false;
+      loading.classList.remove("done");
+      loading.classList.add("failed");
+      loadingText.textContent = grabfuText("loadFailed");
+      progressBar.hidden = true;
+      console.error(message);
+    }
+    const loader = document.createElement("script");
+    loader.src = buildUrl + "/WebGLSite.loader.js";
+    loader.onerror = () => showLoadError("無法載入遊戲程式");
+    loader.onload = () => {
+      createUnityInstance(canvas, config, setProgress)
+        .then(instance => {
+          window.grabfuInstance = instance;
+          loading.classList.add("done");
+          setTimeout(() => { if (!loadFailed) loading.hidden = true; }, 400);
+          canvas.focus({ preventScroll: true });
+        }).catch(showLoadError);
+    };
+    // 架在網站上時先停在「開始遊戲／準備離線遊玩」（offline.js）；itch 上直接開始。
+    // 網站模式不讓 Unity 再把資料存一份到瀏覽器資料庫：離線包已經存了，兩份會多佔一百多 MB。
+    const startGame = () => {
+      if (window.grabfuSiteMode) config.cacheControl = () => "no-store";
+      document.body.appendChild(loader);
+    };
+    if (window.grabfuOfflineGate) window.grabfuOfflineGate(startGame);
+    else startGame();
+  </script>
+</body>
+</html>

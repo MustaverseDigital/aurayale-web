@@ -144,3 +144,7 @@ Visit `/auraServerTester` to test the API endpoints for wallet connection, login
 [x] 廣告按鈕那邊的遮擋調整
     → 與 main 對齊：Watch Ad 測試按鈕直接隱藏（main commit 8b64b57），不再於畫面上顯示；showRewardAd 仍透過 window.showRewardAd 供 Unity 內部呼叫，故無遮擋問題。
 
+
+## GrabFu exhibition
+
+GrabFu《不搶武德》 has a standalone exhibition player at `/grabfu/index.html` (shortcut: `/grabfu`), including offline preparation. See [GrabFu exhibition deployment](docs/GRABFU_EXHIBITION.md) for builds and venue setup.

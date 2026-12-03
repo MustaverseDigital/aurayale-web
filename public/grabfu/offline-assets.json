@@ -1,0 +1,65 @@
+{
+ "version": "1.0.1-be040342",
+ "files": [
+  {
+   "path": "Build/WebGLSite.data.unityweb",
+   "bytes": 100989266
+  },
+  {
+   "path": "Build/WebGLSite.framework.js.unityweb",
+   "bytes": 540081
+  },
+  {
+   "path": "Build/WebGLSite.loader.js",
+   "bytes": 117893
+  },
+  {
+   "path": "Build/WebGLSite.wasm.unityweb",
+   "bytes": 65763104
+  },
+  {
+   "path": "img/bar_frame.webp",
+   "bytes": 3206
+  },
+  {
+   "path": "img/bar_main.webp",
+   "bytes": 8548
+  },
+  {
+   "path": "img/halo.webp",
+   "bytes": 2666
+  },
+  {
+   "path": "img/loading-font-OFL.txt",
+   "bytes": 4378
+  },
+  {
+   "path": "img/loading-font.woff2",
+   "bytes": 10868
+  },
+  {
+   "path": "img/logo.webp",
+   "bytes": 31502
+  },
+  {
+   "path": "img/pattern.webp",
+   "bytes": 65456
+  },
+  {
+   "path": "index.html",
+   "bytes": 5733
+  },
+  {
+   "path": "offline.js",
+   "bytes": 5910
+  },
+  {
+   "path": "style.css",
+   "bytes": 6683
+  },
+  {
+   "path": "viewport.js",
+   "bytes": 7695
+  }
+ ]
+}
