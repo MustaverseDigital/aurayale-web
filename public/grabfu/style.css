@@ -1,0 +1,118 @@
+:root { color-scheme: dark; font-family: system-ui, "Microsoft JhengHei", sans-serif; }
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #151319; }
+#viewport {
+  position: fixed; inset: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  display: flex; align-items: center; justify-content: center;
+  container-type: size;
+}
+/* 扣掉安全邊界後放得下的最大 16:9（cqw／cqh＝外框內容區寬高的 1%），視窗一變就跟著變，不靠程式量。 */
+#game-frame {
+  position: relative; flex: none; overflow: hidden; container-type: size;
+  width: min(100cqw, 100cqh * 16 / 9); height: min(100cqh, 100cqw * 9 / 16);
+}
+#unity-canvas { display: block; width: 100%; height: 100%; background: #231f20; touch-action: none; outline: none; }
+/* 載入畫面：沿用 OutGame 背景（Bg_OutGame.prefab：漸層＋斜 16° 無縫頭像圖案捲動）。
+   尺寸以 1080 高為基準，--u＝畫面高的 1/1080，跟遊戲 UI 單位一致。
+   圖片在 img/，由 Assets/Art 匯出成 webp；字型是 LINE Seed TW Bd 只留畫面上用到的字（OFL，已改名）。 */
+@font-face {
+  font-family: "GrabFu Loading"; font-weight: 700; font-display: swap;
+  src: url("img/loading-font.woff2") format("woff2");
+}
+#loading {
+  --u: calc(100cqh / 1080); --p: 0;
+  position: absolute; inset: 0; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(var(--u) * 36);
+  background: linear-gradient(#f4ce1c, #fab428);
+  text-align: center;
+  font-family: "GrabFu Loading", system-ui, "Microsoft JhengHei", sans-serif; font-weight: 700;
+  transition: opacity .35s ease;
+}
+#loading.done { opacity: 0; pointer-events: none; }
+.ld-pattern {
+  position: absolute; left: 50%; top: 50%;
+  width: calc(var(--u) * 2600); height: calc(var(--u) * 2600);
+  margin: calc(var(--u) * -1300) 0 0 calc(var(--u) * -1300);
+  background: url("img/pattern.webp") 0 0 / calc(var(--u) * 400) calc(var(--u) * 400);
+  transform: rotate(16deg);
+  animation: ld-scroll 20s linear infinite;
+}
+/* 與 OutGame 相同速度：每秒向右 0.05 張、向上 0.1 張。 */
+@keyframes ld-scroll { to { background-position: calc(var(--u) * 400) calc(var(--u) * -800); } }
+
+.ld-title { position: relative; display: flex; flex-direction: column; align-items: center; margin-top: calc(var(--u) * -80); }
+.ld-halo {
+  position: absolute; left: 50%; top: calc(var(--u) * 150); width: calc(var(--u) * 1200);
+  transform: translate(-50%, -50%); opacity: .85; animation: ld-glow 2.4s ease-in-out infinite;
+}
+@keyframes ld-glow { 50% { opacity: .45; transform: translate(-50%, -50%) scale(1.08); } }
+.ld-logo { position: relative; width: calc(var(--u) * 780); animation: ld-bob 2.4s ease-in-out infinite; }
+@keyframes ld-bob { 50% { transform: translateY(calc(var(--u) * -10)) rotate(-1deg); } }
+/* 進度條沿用 Item_Bar.prefab：外框 ui_Bar_01_Frame 630×45，條身 ui_Bar_01_Main 615×27 離左 8.7、垂直置中。
+   條身不拉伸，用 clip-path 從右邊裁掉未完成的部分。 */
+.ld-bar { position: relative; width: calc(var(--u) * 880); aspect-ratio: 630 / 45; }
+.ld-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ld-fill {
+  position: absolute; left: calc(8.7 / 630 * 100%); top: 20%; width: calc(615 / 630 * 100%); height: 60%;
+  clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
+  transition: clip-path .25s ease-out;
+}
+#loading-text {
+  position: relative; font-size: calc(var(--u) * 40); min-height: 1.2em; color: #fff;
+  -webkit-text-stroke: calc(var(--u) * 10) #231f20; paint-order: stroke fill;
+}
+#loading.failed #loading-text { color: #ff8a80; }
+/* 網站版的「開始遊戲／準備離線遊玩」。字用系統字型：載入字型只收了載入畫面固定那幾個字。 */
+#offline-card {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  gap: calc(var(--u) * 24); width: calc(var(--u) * 1100);
+  font-family: system-ui, "Microsoft JhengHei", sans-serif;
+}
+.oc-buttons { display: flex; gap: calc(var(--u) * 32); }
+#offline-card button {
+  min-width: calc(var(--u) * 360); padding: calc(var(--u) * 22) calc(var(--u) * 40);
+  border: calc(var(--u) * 5) solid #231f20; border-radius: calc(var(--u) * 24);
+  background: #fff4dc; color: #231f20; box-shadow: 0 calc(var(--u) * 8) 0 #231f20;
+  font: 700 calc(var(--u) * 40) / 1.2 system-ui, "Microsoft JhengHei", sans-serif; cursor: pointer;
+}
+#offline-card #offline-play { background: #7b4dff; color: #fff; }
+#offline-card button:disabled { opacity: .5; cursor: default; }
+#offline-note {
+  margin: 0; padding: calc(var(--u) * 14) calc(var(--u) * 28); border-radius: calc(var(--u) * 16);
+  background: rgba(35, 31, 32, .78); color: #fff4dc; font-size: calc(var(--u) * 30); line-height: 1.5;
+}
+#offline-note:empty { display: none; }
+#offline-note.failed { color: #ff8a80; }
+@media (prefers-reduced-motion: reduce) {
+  #loading * { animation: none !important; }
+}
+/* iPhone 嵌在 itch 時的「撐滿畫面玩」：itch 的全螢幕鍵在 iPhone 沒反應，改開新分頁直接跑遊戲本體。 */
+#fill-window {
+  position: fixed; z-index: 5;
+  right: calc(env(safe-area-inset-right) + 10px); bottom: calc(env(safe-area-inset-bottom) + 10px);
+  display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px;
+  border: 2px solid #231f20; border-radius: 12px; background: #fff4dc; color: #231f20;
+  font: 700 15px/1.2 system-ui, "Microsoft JhengHei", sans-serif; text-align: left;   /* 載入字型只收了載入畫面用到的字 */
+  box-shadow: 0 3px 0 #231f20;
+}
+#fill-window .fw-icon { font-size: 24px; }
+#fill-window b { display: block; }
+#fill-window small { display: block; font-size: 11px; font-weight: 400; opacity: .75; }
+#rotate {
+  position: fixed; inset: 0; z-index: 10; display: none; flex-direction: column;
+  align-items: center; justify-content: center; padding: 32px;
+  background: #231f20; color: #fff4dc; text-align: center; touch-action: none;
+}
+#rotate strong { font-size: 26px; }
+#rotate p { line-height: 1.6; margin: 12px 0 0; }
+.phone { font-size: 72px; color: #e8b34a; margin-bottom: 20px; }
+.lock-hint {
+  margin-top: 28px; max-width: 300px; padding: 12px 16px; border: 1px solid #e8b34a; border-radius: 10px;
+  font-size: 14px; line-height: 1.6; text-align: left;
+}
+.lock-hint b { display: block; color: #e8b34a; font-weight: 600; }
+/* 觸控裝置直放時蓋上橫放提示；.touch 由 viewport.js 判斷後加在 html 上。 */
+@media (orientation: portrait) { .touch #rotate { display: flex; } }
+[hidden] { display: none !important; }
