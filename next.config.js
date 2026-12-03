@@ -5,6 +5,11 @@ const nextConfig = {
     // 在构建时忽略 ESLint 错误（可选，如果需要）
     // ignoreDuringBuilds: false,
   },
+  async redirects() {
+    return [
+      { source: "/grabfu", destination: "/grabfu/index.html", permanent: false },
+    ];
+  },
   // Build/ 下的資產內容是 Brotli，但副檔名是中性的 .unityweb（Unity 開啟
   // Decompression Fallback 後的產物）。仍需送 Content-Encoding: br —— 讓瀏覽器
   // 原生解壓最快，fallback 只是萬一 header 沒到時的保險。
@@ -19,6 +24,21 @@ const nextConfig = {
   // 正式環境由 vercel.json 提供同等設定（兩邊要一起維護）。
   async headers() {
     return [
+      { source: "/grabfu/:file*", headers: [
+        { key: "Cache-Control", value: "no-cache, must-revalidate" },
+      ] },
+      { source: "/grabfu/Build/:file*.unityweb", headers: [
+        { key: "Content-Encoding", value: "br" },
+      ] },
+      { source: "/grabfu/sw.js", headers: [
+        { key: "Cache-Control", value: "no-store, must-revalidate" },
+      ] },
+      { source: "/grabfu/offline-assets.json", headers: [
+        { key: "Cache-Control", value: "no-store, must-revalidate" },
+      ] },
+      { source: "/grabfu/version.json", headers: [
+        { key: "Cache-Control", value: "no-store, must-revalidate" },
+      ] },
       { source: "/exhibition/sw.js", headers: [
         { key: "Service-Worker-Allowed", value: "/exhibition" },
         { key: "Cache-Control", value: "no-store, must-revalidate" },
