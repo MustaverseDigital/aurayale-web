@@ -17,8 +17,18 @@ const nextConfig = {
   // 快取策略：產物放在 /Build/<buildId>/ 版本目錄下，內容不會再變，可以
   // immutable 存一年；version.json 是唯一的 no-store 檔案，用來查最新版本。
   // 正式環境由 vercel.json 提供同等設定（兩邊要一起維護）。
+  // GrabFu（/grabfu/）是自成一包的靜態 Unity 網頁版，頁面用相對路徑載入資源，
+  // 一定要停在 /grabfu/index.html；/grabfu 會被當成根目錄下的檔案，資源路徑全錯。
+  async redirects() {
+    return [{ source: "/grabfu", destination: "/grabfu/index.html", permanent: false }];
+  },
   async headers() {
     return [
+      // GrabFu 離線遊玩：背景程式與清單每次都要拿最新的（判斷有沒有新版）
+      { source: "/grabfu/:file(sw.js|offline-assets.json|version.json)", headers: [
+        { key: "Cache-Control", value: "no-store, must-revalidate" },
+      ] },
+      { source: "/grabfu/Build/:file*.unityweb", headers: [{ key: "Content-Encoding", value: "br" }] },
       { source: "/exhibition/sw.js", headers: [
         { key: "Service-Worker-Allowed", value: "/exhibition" },
         { key: "Cache-Control", value: "no-store, must-revalidate" },

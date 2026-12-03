@@ -2,6 +2,24 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "headers": [
     {
+      "source": "/grabfu/:file(sw.js|offline-assets.json|version.json)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/grabfu/Build/(.*\\.unityweb)",
+      "headers": [
+        {
+          "key": "Content-Encoding",
+          "value": "br"
+        }
+      ]
+    },
+    {
       "source": "/Build/:buildId([0-9]{8}-[0-9]{4}-[^/]+)/:file*",
       "headers": [
         {
