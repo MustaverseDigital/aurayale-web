@@ -33,7 +33,8 @@ export function LandingNavbar({
   const { login, logout, authenticated, ready } = useLogin({ autoProcess: true });
   const [aurayaleOpen, setAurayaleOpen] = useState(false);
 
-  const navItems: { label: string; href: string; key: ActivePage }[] = [
+  const navItems: { label: string; href: string; key: ActivePage | "dropmatch" }[] = [
+    { label: "DROPMATCH", href: "/dropmatch", key: "dropmatch" },
     { label: t("site.nav.contact"), href: "/contact", key: "contact" },
   ];
 

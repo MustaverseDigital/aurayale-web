@@ -3,6 +3,7 @@ import '../i18n';
 import { applyStoredLocale } from '../i18n';
 import type { AppProps } from 'next/app';
 import dynamic from 'next/dynamic';
+import Head from 'next/head';
 import { useEffect } from 'react';
 import { ViewportRequirementsProvider } from '../context/ViewportRequirementsContext';
 
@@ -15,8 +16,46 @@ export default function App(props: AppProps) {
     if (props.router.pathname === '/exhibition' && document.querySelector('script[data-aurayale-ads]'))
       window.location.replace('/exhibition');
   }, [props.router.pathname]);
-  if (props.router.pathname === '/exhibition') {
-    return <ViewportRequirementsProvider><props.Component {...props.pageProps} /></ViewportRequirementsProvider>;
+  if (props.router.pathname === '/dropmatch') {
+    return <props.Component {...props.pageProps} />;
   }
-  return <AccountApp {...props} />;
+  return <>
+    <Head>
+        <title>Mustaverse Digital 邁思達數位</title>
+        <meta
+          name="description"
+          content="Mustaverse Digital (邁思達數位科技) turns brands and characters into trading card games, with the on-chain ownership and XR layers around them."
+        />
+        <link rel="canonical" href="https://www.mustaversegames.xyz/" />
+
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Mustaverse Digital" />
+        <meta property="og:title" content="Mustaverse Digital 邁思達數位科技" />
+        <meta
+          property="og:description"
+          content="Mustaverse Digital (邁思達數位科技) turns brands and characters into trading card games, with the on-chain ownership and XR layers around them."
+        />
+        <meta property="og:url" content="https://www.mustaversegames.xyz/" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:locale:alternate" content="zh_TW" />
+        <meta property="og:image" content="https://www.mustaversegames.xyz/images/og-cover.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Mustaverse Digital — IP on cards, on-chain." />
+
+        {/* Twitter / X */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@MustaverseLab" />
+        <meta name="twitter:title" content="Mustaverse Digital 邁思達數位科技" />
+        <meta
+          name="twitter:description"
+          content="Mustaverse Digital (邁思達數位科技) turns brands and characters into trading card games, with the on-chain ownership and XR layers around them."
+        />
+        <meta name="twitter:image" content="https://www.mustaversegames.xyz/images/og-cover.png" />
+    </Head>
+    {props.router.pathname === '/exhibition'
+      ? <ViewportRequirementsProvider><props.Component {...props.pageProps} /></ViewportRequirementsProvider>
+      : <AccountApp {...props} />}
+  </>;
 }

@@ -12,8 +12,11 @@ const navItems: {
   /** i18n key，於 render 時翻譯（模組層無法呼叫 hook） */
   labelKey: string;
   href: string;
-  key: ActivePage;
-}[] = [{ labelKey: "site.nav.contact", href: "/contact", key: "contact" }];
+  key: ActivePage | "dropmatch";
+}[] = [
+  { labelKey: "DROPMATCH", href: "/dropmatch", key: "dropmatch" },
+  { labelKey: "site.nav.contact", href: "/contact", key: "contact" },
+];
 
 /**
  * 行動版選單。與桌機同一套語彙：直角、髮絲線分隔、等寬大寫，
