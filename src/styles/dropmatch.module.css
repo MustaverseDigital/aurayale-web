@@ -7,20 +7,19 @@
   color: #f2f4fa;
   font-family: Inter, "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
 }
-.navbar, .section, .next, .heroInner {
+.navbar, .section, .next, .heroInner, .finalsInner {
   width: min(100%, 1600px);
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 .header { background: #0a0b15; border-bottom: 1px solid var(--rule); }
-.navbar, .navbar nav, .contact, .primary { display: flex; align-items: center; }
+.navbar, .navbar nav, .primary { display: flex; align-items: center; }
 .navbar { justify-content: space-between; min-height: 68px; gap: 16px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .brand > img { width: 44px; height: 44px; }
 .navbar nav { gap: clamp(14px, 3vw, 44px); font-size: 14px; font-weight: 600; }
 .navbar a { padding-block: 10px; }
 .navbar nav a:hover { color: var(--cyan); }
-.contact { gap: 8px; border-left: 1px solid var(--rule); padding-left: clamp(14px, 3vw, 40px); }
 .page a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 .hero { position: relative; isolation: isolate; background: radial-gradient(ellipse at 8% 72%, #1b1031, transparent 48%), #080914; border-bottom: 1px solid #423451; }
 .art { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 61%; }
@@ -34,50 +33,79 @@
 .hero h1 { width: min(48vw, 800px); line-height: 0; margin: 24px 0 14px; }
 .hero h1 img { display: block; width: 100%; height: auto; }
 .tagline { color: var(--cyan); font-size: clamp(17px, 1.65vw, 26px); font-style: italic; }
-.statement { font-size: clamp(23px, 2.15vw, 36px); font-weight: 760; line-height: 1.55; margin: 34px 0; }
+.statement { font-size: clamp(28px, 2.8vw, 48px); font-weight: 780; line-height: 1.25; margin: 28px 0 12px; }
+.heroText { max-width: min(42vw, 460px); line-height: 1.8; color: #d5d7e8; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 24px; }
+.secondary { display: inline-flex; align-items: center; gap: 8px; padding-block: 8px; font-size: 14px; }
+.secondary:hover { color: var(--cyan); }
 .primary { width: fit-content; gap: 26px; padding: 14px 24px; background: #5738e7; color: white; font-weight: 700; text-decoration: none; box-shadow: inset 0 1px #a79aff; border-radius: 2px 2px 12px 2px; }
 .primary:hover { background: #694bf4; }
 .section, .next { padding-block: clamp(48px, 5.4vw, 88px); scroll-margin-top: 16px; }
 .label { font: 700 12px/1.35 ui-monospace, monospace; letter-spacing: .14em; }
 .page h2 { font-size: clamp(27px, 3vw, 48px); letter-spacing: -.035em; line-height: 1.22; font-weight: 780; margin: 12px 0 0; }
-.seasonGrid, .steps { display: grid; gap: clamp(12px, 1.4vw, 24px); margin-top: 32px; }
-.seasonGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.seasonItem { padding: clamp(18px, 2vw, 32px); border: 1px solid var(--rule); border-top: 2px solid #8273cb; background: linear-gradient(145deg, #1b1e33, #10121e); }
-.seasonItem svg { color: #afa2ff; }
-.seasonItem:last-child { border-top-color: #d4aa58; }
-.seasonItem:last-child svg { color: #e1bc72; }
-.page h3 { margin: 14px 0 6px; font-size: clamp(18px, 1.5vw, 24px); font-weight: 700; }
-.seasonItem p, .steps p, .intro { color: var(--muted); font-size: 15px; line-height: 1.8; }
-.vault { background: #101220; border-block: 1px solid var(--rule); }
-.intro { margin-top: 14px; max-width: 65ch; }
-.steps { list-style: none; padding: 0; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.intro, .entry p, .steps p, .collectible p { color: var(--muted); line-height: 1.8; }
+.intro { margin-top: 16px; max-width: 49em; }
+.notice { font-size: 13px; color: #b9adfa; margin-top: 18px; line-height: 1.7; }
+.entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 24px; }
+.entry { display: flex; flex-direction: column; padding: clamp(22px, 2.5vw, 40px); border: 1px solid var(--rule); border-top: 2px solid #9786f7; background: linear-gradient(140deg, #212039, #121320 90%); }
+.entry:nth-child(2) { border-top-color: #50d5de; background: linear-gradient(140deg, #152733, #121320 90%); }
+.entryHead, .ticket, .next { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.entryHead { color: #c1b7ff; }
+.entry:nth-child(2) .entryHead { color: #74d9e3; }
+.format { font-weight: 650; font-size: 14px; }
+.entry h3, .collectible h3 { font-weight: 760; font-size: clamp(23px, 2.2vw, 34px); margin: 12px 0 8px; }
+.entry p { margin-bottom: 22px; }
+.price { margin-top: auto; display: flex; align-items: baseline; gap: 8px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.price strong, .collectPrice strong { font: 740 clamp(28px, 3vw, 44px)/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.price small { color: var(--muted); margin-right: 4px; }
+.finals { background: #121523; border-block: 1px solid var(--rule); }
+.finalsInner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 68px); align-items: center; padding-block: clamp(40px, 4vw, 72px); }
+.stage { overflow: hidden; border: 1px solid #37344f; }
+.stage img { display: block; width: 100%; height: auto; aspect-ratio: 1.65; object-fit: cover; }
+.ticket { border-block: 1px dashed #706885; padding-block: 15px; margin-top: 24px; color: #cabfff; }
+.ticket div { flex: 1; }
+.ticket span, .collectPrice span { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.ticket b { color: white; font-size: clamp(20px, 2vw, 30px); white-space: nowrap; }
+.ticket small, .collectPrice small { font: 600 14px system-ui, sans-serif; }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); margin: 30px 0; padding: 0; }
 .steps img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; }
-.next { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.steps h3 { font-size: 20px; font-weight: 700; margin: 14px 0 6px; }
+.steps p { font-size: 15px; }
+.collectible { display: grid; grid-template-columns: clamp(90px, 12vw, 150px) 1fr auto; align-items: center; gap: clamp(18px, 3vw, 44px); padding: 20px clamp(18px, 3vw, 48px); border: 1px solid #57506c; background: #232a4a; }
+.collectible img { width: 100%; height: auto; }
+.collectible h3 { margin-top: 0; }
+.collectPrice { color: #ffe1a7; }
+.join { background: linear-gradient(110deg, #211741, #101323); border-top: 1px solid #463863; }
+.next { gap: 32px; }
+.next h2 { margin-top: 0; }
 .next .primary { flex-shrink: 0; }
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
-  .seasonGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
   .navbar { min-height: 58px; }
   .brand > img { width: 38px; height: 38px; }
   .brand span { display: none; }
   .navbar nav { font-size: 13px; gap: 12px; }
-  .contact { padding-left: 10px; gap: 3px; }
+  .entries, .finalsInner { grid-template-columns: 1fr; }
+  .stage img { aspect-ratio: 2.15; }
+  .collectible { grid-template-columns: 76px 1fr; }
+  .collectPrice { grid-column: 2; }
   .hero { display: grid; }
-  .art { position: relative; grid-area: 1/1; width: 100%; height: clamp(295px, 88vw, 490px); }
+  .art { position: relative; grid-area: 1/1; width: 100%; height: clamp(210px, 63vw, 370px); }
   .art img { object-position: center 60%; }
   .art::after { background: linear-gradient(0deg, #0b0c18, transparent 30%); }
   .heroInner { min-height: 0; background: #0b0c18; padding-block: 0 38px; }
   .heroCopy { margin-top: -18px; }
   .hero h1 { width: min(78vw, 420px); margin-top: 16px; }
   .kicker { font-size: 13px; }
-  .statement { margin: 20px 0; }
+  .statement { margin: 18px 0 10px; }
+  .heroText { max-width: 44ch; font-size: 15px; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .next { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 380px) {
   .navbar nav { gap: 8px; }
-  .contact { padding-left: 7px; }
-  .seasonItem { padding: 15px; }
+  .ticket { gap: 8px; }
+  .ticket strong { font-size: 14px; }
 }
