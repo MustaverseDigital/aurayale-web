@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DropmatchWordmark } from "./DropmatchWordmark";
 import { useRouter } from "next/router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -105,7 +106,7 @@ export function LandingNavbar({
                   href={item.href}
                 >
                   <span className="mr-1.5 text-fg-3">/</span>
-                  {item.label}
+                  {item.key === "dropmatch" ? <DropmatchWordmark width={104} /> : item.label}
                 </Link>
               ))}
             </nav>

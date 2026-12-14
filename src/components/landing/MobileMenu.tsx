@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DropmatchWordmark } from "./DropmatchWordmark";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
@@ -107,7 +108,7 @@ export function MobileMenu({
               href={item.href}
               onClick={onClose}
             >
-              {t(item.labelKey)}
+              {item.key === "dropmatch" ? <DropmatchWordmark width={138} /> : t(item.labelKey)}
             </Link>
           ))}
         </nav>

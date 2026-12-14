@@ -2,6 +2,7 @@ import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Layers3, Swords, Trophy, Users } from "lucide-react";
+import { DropmatchWordmark } from "../components/landing/DropmatchWordmark";
 import styles from "../styles/dropmatch.module.css";
 
 const assets = "/images/dropmatch";
@@ -44,8 +45,9 @@ export default function DropmatchPage() {
       </Head>
       <header className={styles.header}>
         <div className={styles.navbar}>
-          <Link href="/" aria-label="Mustaverse 官網首頁">
-            <Image src="/images/Logo.svg" alt="Mustaverse" width={125} height={32} />
+          <Link href="/" className={styles.brand} aria-label="返回 Mustaverse 官網首頁">
+            <Image src={assets + "/emblem.webp"} width={44} height={44} alt="" />
+            <span><DropmatchWordmark width={126} decorative /></span>
           </Link>
           <nav aria-label="DROPMATCH 導覽">
             <a href="#season">賽季玩法</a>
@@ -62,7 +64,7 @@ export default function DropmatchPage() {
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
               <p className={styles.kicker}><i aria-hidden="true" /> IP 卡牌賽事平台</p>
-              <h1 id="dropmatch-title">DROPMATCH</h1>
+              <h1 id="dropmatch-title"><DropmatchWordmark width={800} /></h1>
               <p lang="en" className={styles.tagline}>Cast the match. Seal the moment.</p>
               <p className={styles.statement}>IP 成局，封存名場面。<br />你也是名場面的卡司。</p>
               <Link className={styles.primary} href="/battle" prefetch={false}>加入賽季 <ArrowRight size={18} aria-hidden="true" /></Link>
