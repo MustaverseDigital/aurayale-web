@@ -43,11 +43,6 @@ export default function AurayalePage() {
     return () => clearTimeout(timer);
   }, [router.isReady, router.asPath]);
 
-  // /battle owns login and session recovery, including direct links and reloads.
-  const handleStartAdventure = () => {
-    void router.push("/battle");
-  };
-
   return (
     <LandingLayout activePage="aurayale">
       {/* ── Hero ──
@@ -76,13 +71,12 @@ export default function AurayalePage() {
               className="mv-enter flex flex-col gap-3 sm:flex-row"
               style={{ ["--mv-d" as string]: "420ms" }}
             >
-              <button onClick={handleStartAdventure} className="mv-btn mv-btn--accent">
-                {t("site.aurayale.hero.ctaPrimary")}
-                <ArrowRight className="mv-btn__arrow h-4 w-4" strokeWidth={2} />
-              </button>
               {/* A full navigation releases the account SDKs before the demo starts. */}
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-              <a href="/exhibition" className="mv-btn mv-btn--ghost">{t("exhibition.title")}</a>
+              <a href="/exhibition" className="mv-btn mv-btn--accent">
+                {t("exhibition.title")}
+                <ArrowRight className="mv-btn__arrow h-4 w-4" strokeWidth={2} />
+              </a>
               <a
                 href={TRAILER_URL}
                 target="_blank"
@@ -256,13 +250,11 @@ export default function AurayalePage() {
               <p className="mv-lead mt-6">{t("site.aurayale.cta.body")}</p>
             </div>
             <div className="md:col-start-10 md:col-span-3 md:justify-self-end">
-              <button
-                onClick={handleStartAdventure}
-                className="mv-btn mv-btn--accent w-full sm:w-auto"
-              >
-                {t("site.aurayale.cta.button")}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+              <a href="/exhibition" className="mv-btn mv-btn--accent w-full sm:w-auto">
+                {t("exhibition.title")}
                 <ArrowRight className="mv-btn__arrow h-4 w-4" strokeWidth={2} />
-              </button>
+              </a>
               <p className="mv-label mt-4 md:text-right">Browser &amp; VR Compatible</p>
             </div>
           </div>

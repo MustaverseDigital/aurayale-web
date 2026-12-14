@@ -1,6 +1,6 @@
 # Offline exhibition demo
 
-The account-free demo is `/exhibition`. The Aurayale page links to it with a full document navigation. It uses a separate Unity player and does not mount Privy, Wagmi, account state, advertisements, or reward claims. `/battle` keeps its account login flow.
+The account-free demo is `/exhibition`. The Aurayale page links to it with a full document navigation. It uses a separate Unity player and does not mount Privy, Wagmi, account state, advertisements, or reward claims. During the exhibition, `/battle` temporarily redirects to `/exhibition`.
 
 ## Build and import
 

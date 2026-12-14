@@ -1,3 +1,4 @@
+import type { GetServerSideProps } from "next";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Unity, useUnityContext } from "react-unity-webgl";
 import { useUnitySingleTouch } from "../hooks/useUnitySingleTouch";
@@ -18,6 +19,12 @@ import type { UnityBuildVersion } from "../hooks/useUnityBuildVersion";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { useLogin } from "../hooks/useLogin";
+
+// Keep account battle closed during the exhibition. Pages Router also checks
+// this redirect during client-side navigation from profile and deck pages.
+export const getServerSideProps: GetServerSideProps = async () => ({
+  redirect: { destination: "/exhibition", permanent: false },
+});
 
 type RewardToastData = {
   claimed: ClaimedReward[];

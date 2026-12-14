@@ -24,8 +24,9 @@ const moments = [
   ["tap", "感應重播", "規劃用手機隔著封裝感應 NFC，就能和朋友一起重看那一局。"],
 ];
 
-function JoinSeason() {
-  return <Link className={styles.primary} href="/battle" prefetch={false}>加入賽季 <ArrowRight size={18} aria-hidden="true" /></Link>;
+function PlayExhibition() {
+  // eslint-disable-next-line @next/next/no-html-link-for-pages
+  return <a className={styles.primary} href="/exhibition">試玩奧拉遠征 <ArrowRight size={18} aria-hidden="true" /></a>;
 }
 
 export default function DropmatchPage() {
@@ -71,7 +72,7 @@ export default function DropmatchPage() {
               <p className={styles.statement}>這一季，<br />和你推的偶像同場打牌。</p>
               <p className={styles.heroText}>帶著本季卡組，在《奧拉遠征》接下挑戰。決賽裡扭轉勝負的那一手，還有機會成為一張能重播的親簽卡。</p>
               <div className={styles.actions}>
-                <JoinSeason />
+                <PlayExhibition />
                 <a className={styles.secondary} href="#season">看看怎麼參加 <ArrowDown size={15} aria-hidden="true" /></a>
               </div>
             </div>
@@ -137,8 +138,8 @@ export default function DropmatchPage() {
 
         <section className={styles.join}>
           <div className={styles.next}>
-            <div><h2>下一局，換你出牌。</h2><p className={styles.intro}>進入《奧拉遠征》對戰頁，從你的第一手牌開始。</p></div>
-            <JoinSeason />
+            <div><h2>下一局，換你出牌。</h2><p className={styles.intro}>進入《奧拉遠征》展場版，從你的第一手牌開始。</p></div>
+            <PlayExhibition />
           </div>
         </section>
       </main>
