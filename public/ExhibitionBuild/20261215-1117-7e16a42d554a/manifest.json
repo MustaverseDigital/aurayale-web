@@ -1,12 +1,12 @@
 {
   "unityVersion": "6000.3.1f1",
-  "builtAt": "2026-11-16T04:52:46.2923440Z",
+  "builtAt": "2026-12-15T03:17:26.1184720Z",
   "authMode": "local",
   "exhibition": true,
   "variant": "mobile-astc",
   "textureCompression": "astc",
   "maxTextureSize": 1024,
-  "convertedDxtOverrides": 449,
+  "convertedDxtOverrides": 529,
   "scenes": [
     "Assets/AuraBattle/Scenes/Title.unity",
     "Assets/AuraBattle/Scenes/InGameTutorial.unity",
@@ -15,39 +15,39 @@
   ],
   "textureAudit": {
     "schema": "unity-6000.3-texture2d-v1",
-    "textureCount": 704,
-    "astcCount": 628,
+    "textureCount": 1053,
+    "astcCount": 974,
     "desktopOnlyCount": 0,
     "oversizedCount": 0,
-    "serializedImageBytes": 60690720,
-    "unityFsBytes": 109515181,
+    "serializedImageBytes": 149441259,
+    "unityFsBytes": 200671253,
     "formats": {
       "1": 52,
-      "3": 3,
-      "4": 20,
-      "48": 12,
-      "50": 616,
+      "3": 4,
+      "4": 22,
+      "48": 107,
+      "50": 867,
       "63": 1
     }
   },
-  "buildId": "20261116-1254-cbecfd79e416",
+  "buildId": "20261215-1117-7e16a42d554a",
   "compression": "brotli",
   "files": {
     "Build.loader.js": {
       "bytes": 117893,
-      "sha256": "d37ebfc27a18b2fc1beb7600217ba66a51af693669b09964c6306ba621a89d95"
+      "sha256": "2a2f488b60c3031bd18272ab63353bb1cded66c16beda9b84de28ab90ed5f627"
     },
     "Build.data.unityweb": {
-      "bytes": 45765954,
-      "sha256": "6959b0b9482a0a02e43bcb6cde72ef572a34f3fc8e34edfc0e4b2c9fbbf1ba6e"
+      "bytes": 63709669,
+      "sha256": "18369e1ba7c5d0cb1638579d08530efe5ea02489f9e1e5a1868fdce4ccf03dd1"
     },
     "Build.framework.unityweb": {
-      "bytes": 85449,
-      "sha256": "1b482bf7b5e32e1d78fe2eebd8c5d66c47e7d949070a94595d09ce12f357e229"
+      "bytes": 88090,
+      "sha256": "5cace0d42cce923c3a7dc1674992e6066ad25d0ff94ccab60a8f6079901d5da7"
     },
     "Build.wasm.unityweb": {
-      "bytes": 11228686,
-      "sha256": "7c2d5b09b8d53df1c14f240a9036ccfc0b72dff870f09c937834c5056dfb28f9"
+      "bytes": 11487213,
+      "sha256": "53e3c1b16235619b8d427eb838108678f3736dbf2e5e86aad5ff366c3c946069"
     }
   }
 }
