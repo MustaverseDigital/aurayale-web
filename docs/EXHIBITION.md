@@ -50,7 +50,7 @@ After preparation the page reloads into the saved package. Reopening the URL, in
 - Use a clean browser to finish both tutorials, edit a valid ten-card deck, enter several main stages, return and reopen the page. Verify the same deck in battle and in the editor.
 - Prepare resources, close the tab, disable networking and reopen `/exhibition`. Verify tutorial, deck editing, battle, local result and next-player reset. Check network logs for API, Privy, RPC, UGS, ad and external-image traffic.
 - Deliberately select an event asset and restore an old activity tab; both must be rejected. An incomplete deck must not enter battle.
-- Confirm reset leaves account keys and downloaded resources intact; tutorial replay preserves the deck. Check `/battle` login and identity delivery with a real account.
+- Confirm reset leaves account keys and downloaded resources intact and tutorial replay preserves the deck. While account battles are paused, verify `/battle` returns a 307 redirect to `/exhibition`. After restoring the route, check login and identity delivery with a real account.
 - Confirm decoded asset hashes and HTTP Brotli headers. On an actual iPhone, verify the selected MobileASTC archive and repeat ten lobby/battle transitions using the gaming project's `WEBGL_MOBILE_RENDERING_RUNBOOK.md`.
 
 Automated tests cover local bridge actions, reset confirmation, failed preparation, complete offline resource serving, corrupt update rollback, eviction detection and build-mode isolation. Browser and iPhone checks remain separate from unit-test results.

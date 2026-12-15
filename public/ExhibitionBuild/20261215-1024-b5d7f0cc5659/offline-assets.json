@@ -1,25 +1,25 @@
 {
-  "buildId": "20261114-1123-670cac345f5c",
+  "buildId": "20261215-1024-b5d7f0cc5659",
   "assets": [
     {
       "path": "Build.data.unityweb",
-      "bytes": 71637879,
-      "sha256": "e92f0321b1b3a6fdb5431c67eab12953dc7528126f0958911e223a820e1322ca"
+      "bytes": 91683096,
+      "sha256": "4af28a2e0c896ded82ca7abc7e04d6c46fb877bcc2f934e98468e0e7f4a9e852"
     },
     {
       "path": "Build.framework.unityweb",
-      "bytes": 539419,
-      "sha256": "5e0b7dc241e7460733a6261e25de0cdaaf6db781e26a5fb3276ad7fd75080f9f"
+      "bytes": 557982,
+      "sha256": "12545a7132d5dd3caa8929072ffcb1d406cf076c8a29010d3aadad854fc435b9"
     },
     {
       "path": "Build.loader.js",
       "bytes": 117893,
-      "sha256": "41656de5a3c11b412dc19126f205f372027d4ad65b014bb465988639f5fa8de2"
+      "sha256": "f8798fcbfee7a553d9463b9f5f355d4e08703fb945c5ac63f0bb8db1a5704e21"
     },
     {
       "path": "Build.wasm.unityweb",
-      "bytes": 65485283,
-      "sha256": "1e56c5dd3f198f94c3fe54c1d251b9f4744bbb8aec03a41c885d45844ab30766"
+      "bytes": 66806296,
+      "sha256": "b26e777b2680c6c788ff1dba7ff984f86d1336c1bac4bbba4060ff05fabab252"
     },
     {
       "path": "StreamingAssets/UnityServicesProjectConfiguration.json",

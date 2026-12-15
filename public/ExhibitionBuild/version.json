@@ -1,15 +1,15 @@
 {
-  "buildId": "20261116-1254-abdf838dc955",
-  "builtAt": "2026-11-16T04:54:42.460Z",
+  "buildId": "20261215-1024-04069132db5c",
+  "builtAt": "2026-12-15T02:24:08.698Z",
   "authMode": "local",
   "exhibition": true,
   "variants": {
     "desktop": {
-      "buildId": "20261116-1254-abdf838dc955",
+      "buildId": "20261215-1024-04069132db5c",
       "textureCompression": "dxt"
     },
     "mobileAstc": {
-      "buildId": "20261116-1254-cbecfd79e416",
+      "buildId": "20261215-1024-b5d7f0cc5659",
       "textureCompression": "astc",
       "requiresExtension": "WEBGL_compressed_texture_astc",
       "maxTextureSize": 1024
