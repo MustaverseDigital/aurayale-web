@@ -1,8 +1,8 @@
 {
   "unityVersion": "6000.3.1f1",
-  "builtAt": "2026-12-14T19:16:04.7830990Z",
-  "authMode": "local",
-  "exhibition": true,
+  "builtAt": "2026-12-18T13:04:43.0161850Z",
+  "authMode": "website",
+  "exhibition": false,
   "variant": "mobile-astc",
   "textureCompression": "astc",
   "maxTextureSize": 1024,
@@ -15,39 +15,39 @@
   ],
   "textureAudit": {
     "schema": "unity-6000.3-texture2d-v1",
-    "textureCount": 1034,
-    "astcCount": 955,
+    "textureCount": 1053,
+    "astcCount": 974,
     "desktopOnlyCount": 0,
     "oversizedCount": 0,
-    "serializedImageBytes": 148879163,
-    "unityFsBytes": 200104533,
+    "serializedImageBytes": 149441259,
+    "unityFsBytes": 200671349,
     "formats": {
       "1": 52,
       "3": 4,
       "4": 22,
       "48": 107,
-      "50": 848,
+      "50": 867,
       "63": 1
     }
   },
-  "buildId": "20261215-1024-b5d7f0cc5659",
+  "buildId": "20261218-2106-d5094ab9039d",
   "compression": "brotli",
   "files": {
     "Build.loader.js": {
       "bytes": 117893,
-      "sha256": "f8798fcbfee7a553d9463b9f5f355d4e08703fb945c5ac63f0bb8db1a5704e21"
+      "sha256": "19637a3f88cdc70ecfe0da2a2951d64f67f92aded168e28f3c695b907c8e5198"
     },
     "Build.data.unityweb": {
-      "bytes": 63459236,
-      "sha256": "d3cefa8a6aede46dd7defe83c0b25c4350779fad748e9970fce5491296ff85cf"
+      "bytes": 63728171,
+      "sha256": "5e75ab7bebeca9c0d330fc209be654f54579d2b3b622208cb5001bc646227d82"
     },
     "Build.framework.unityweb": {
-      "bytes": 88090,
-      "sha256": "5cace0d42cce923c3a7dc1674992e6066ad25d0ff94ccab60a8f6079901d5da7"
+      "bytes": 88070,
+      "sha256": "db2d410742d518df0554c2c0fa29845936e5fde06d0ccded896055c41a92c951"
     },
     "Build.wasm.unityweb": {
-      "bytes": 11522530,
-      "sha256": "17dde4852cc55bbd00e8f9956dfe966162ffe32014a3cdde42cf16128696adeb"
+      "bytes": 11532833,
+      "sha256": "e6d4d917c896c9811db39ec57e175230a4b02d672a6098b4407425599384b201"
     }
   }
 }

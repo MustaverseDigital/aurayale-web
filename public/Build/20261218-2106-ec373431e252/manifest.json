@@ -1,6 +1,6 @@
 {
   "unityVersion": "6000.3.1f1",
-  "builtAt": "2026-11-13T22:34:02.8098950Z",
+  "builtAt": "2026-12-18T12:58:43.0547710Z",
   "authMode": "website",
   "exhibition": false,
   "variant": "desktop",
@@ -13,24 +13,24 @@
     "Assets/AuraBattle/Scenes/InGame.unity",
     "Assets/AuraBattle/Scenes/OutGame.unity"
   ],
-  "buildId": "20261114-1107-b12ee3852d2b",
+  "buildId": "20261218-2106-ec373431e252",
   "compression": "brotli",
   "files": {
     "Build.loader.js": {
       "bytes": 117893,
-      "sha256": "8922cf82472604134c85fc386c96c900cfdd176baa300f4740f2d8ad9e09f4dd"
+      "sha256": "19637a3f88cdc70ecfe0da2a2951d64f67f92aded168e28f3c695b907c8e5198"
     },
     "Build.data.unityweb": {
-      "bytes": 54440064,
-      "sha256": "94aa2d60b722afa563097a2bef30c05cebf75fe09083edd69410b3119ad48f72"
+      "bytes": 71559189,
+      "sha256": "62a5bcb353b7850dcc104e3eaca2b2e2dd0d4e197f00ac810b96c6cf7da8ec27"
     },
     "Build.framework.unityweb": {
-      "bytes": 85060,
-      "sha256": "e0a034ecdb050a851fb28ce09f99f9b1cd485a9f02efac9d1c3e423beec9f888"
+      "bytes": 88070,
+      "sha256": "db2d410742d518df0554c2c0fa29845936e5fde06d0ccded896055c41a92c951"
     },
     "Build.wasm.unityweb": {
-      "bytes": 11248029,
-      "sha256": "e06d8df1c75b4494043de138465c4d45af82ae7822722fa65311f0564a9df478"
+      "bytes": 11532833,
+      "sha256": "e6d4d917c896c9811db39ec57e175230a4b02d672a6098b4407425599384b201"
     }
   }
 }
