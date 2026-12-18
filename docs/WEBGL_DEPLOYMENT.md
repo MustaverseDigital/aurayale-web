@@ -1,5 +1,38 @@
 # Unity WebGL → /battle
 
+## 用 GitHub Actions 發布
+
+在兩個 repo 的任一目錄執行對應指令。
+
+```sh
+# 展覽版 /exhibition
+gh workflow run release-webgl.yml -R MustaverseDigital/aurayale-web --ref main -f edition=exhibition
+
+# 正式帳號版 /battle
+gh workflow run release-webgl.yml -R MustaverseDigital/aurayale-web --ref main -f edition=account
+
+# 同一次發布更新兩個版本
+gh workflow run release-webgl.yml -R MustaverseDigital/aurayale-web --ref main -f edition=both
+```
+
+Actions 從 `gemfi-gaming/master` 建置所選版本，每版包含桌機 DXT 和手機 ASTC，並驗證實際的手機貼圖封裝。`both` 依序執行兩次 Unity 建置，避免同一個專案同時被兩個 Editor 使用。兩版都建置成功、網站測試與建置通過後，才會開一份發布 PR。PR 合併到網站 `main` 後，Vercel 自動上線，Actions 再核對正式站的版本清單、Brotli 與快取標頭，以及實際下載的 ASTC 封裝和 SHA-256。PR 和正式站驗證結果可在 Actions 查看。
+
+`account` 和 `both` 會在發布 PR 將 `webgl-release.json` 的 `accountEnabled` 設為 `true`，開放 `/battle` 登入。`exhibition` 只更新展覽包。需要重新暫停帳號版時，把同一設定改為 `false` 並合併，即會恢復 `/battle` 到 `/exhibition` 的暫時轉址。
+
+首次啟用需要把 workflow 合併到網站 `main`，並在 `aurayale-web` 的 Actions 設定下列項目。
+
+- 一台帶有 `unity-webgl` 標籤的 self-hosted macOS runner，安裝並啟用 Unity **6000.3.1f1**、WebGL Build Support 和 `gh`。Unity 安裝於自訂位置時，設定 Actions 變數 `UNITY_EDITOR_PATH`。
+- `UNITY_SOURCE_TOKEN` 需能讀取 `gemfi-gaming` 與 `DEAL-core` 的 Contents。
+- `WEBGL_RELEASE_TOKEN` 需能寫入 `aurayale-web` 的 Contents 與 Pull requests。使用具備網站發布權限的 GitHub 帳號發行的 fine-grained PAT，讓發布 PR 正常觸發現有 CI。
+
+需要手動重跑正式站檢查時，從預期上線版本的網站 checkout 執行下列指令。真帳號登入、展覽離線流程和 iPhone 測試依後面的驗收步驟進行。
+
+```sh
+node scripts/verify-webgl-release.mjs https://www.mustaversegames.xyz
+```
+
+## 本機建置與匯入
+
 Requirements: Unity **6000.3.1f1** with WebGL Build Support, Node >=20 (22 recommended), pnpm 9.15.4. Keep the two repositories as sibling directories and close the Unity Editor before running a batch build.
 
 ```sh

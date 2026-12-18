@@ -2,12 +2,14 @@ import React from "react";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { UserProvider } from "../src/context/UserContext";
-import BattlePage from "../src/pages/battle";
+import BattlePage, { getServerSideProps } from "../src/pages/battle";
 
 const mocks = vi.hoisted(() => ({
+  accountEnabled: false,
   authenticated: false,
   exchange: vi.fn(), sendMessage: vi.fn(), version: vi.fn(),
 }));
+vi.mock("../webgl-release.json", () => ({ default: { get accountEnabled() { return mocks.accountEnabled; } } }));
 vi.mock("@privy-io/react-auth", () => ({ usePrivy: () => ({ ready: true, authenticated: mocks.authenticated, user: { id: "battle-account" }, getAccessToken: async () => "privy-token", login: vi.fn(), logout: vi.fn() }) }));
 vi.mock("next/router", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }));
 vi.mock("../src/api/auraServer", () => ({ loginWithPrivy: mocks.exchange, getUserGems: async () => [], getUserDeck: async () => [1, 2, 3] }));
@@ -23,6 +25,7 @@ vi.mock("../src/components/FloatingMenuButton", () => ({ FloatingMenuButton: () 
 vi.mock("../src/components/ExitGameButton", () => ({ ExitGameButton: () => null }));
 
 beforeEach(() => {
+  mocks.accountEnabled = false;
   mocks.authenticated = false;
   render(<UserProvider><BattlePage /></UserProvider>);
   cleanup();
@@ -42,6 +45,12 @@ beforeEach(() => {
   localStorage.clear();
 });
 afterEach(cleanup);
+
+test("the release setting opens the account page or redirects to the exhibition", async () => {
+  await expect(getServerSideProps()).resolves.toEqual({ redirect: { destination: "/exhibition", permanent: false } });
+  mocks.accountEnabled = true;
+  await expect(getServerSideProps()).resolves.toEqual({ props: {} });
+});
 
 test("direct unauthenticated visits show login without fetching or mounting Unity", () => {
   render(<UserProvider><BattlePage /></UserProvider>);

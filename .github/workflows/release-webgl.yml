@@ -1,0 +1,157 @@
+name: Release WebGL games
+
+on:
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: Game edition to release
+        required: true
+        type: choice
+        options:
+          - exhibition
+          - account
+          - both
+  push:
+    branches: [main]
+    paths:
+      - public/Build/version.json
+      - public/ExhibitionBuild/version.json
+      - webgl-release.json
+
+permissions:
+  contents: read
+
+jobs:
+  check-release-credentials:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm the release secrets are configured
+        env:
+          HAS_SOURCE_TOKEN: ${{ secrets.UNITY_SOURCE_TOKEN != '' }}
+          HAS_RELEASE_TOKEN: ${{ secrets.WEBGL_RELEASE_TOKEN != '' }}
+        run: |
+          if [[ "$HAS_SOURCE_TOKEN" != true || "$HAS_RELEASE_TOKEN" != true ]]; then
+            echo "::error::Configure UNITY_SOURCE_TOKEN and WEBGL_RELEASE_TOKEN in the website repository's Actions secrets."
+            exit 1
+          fi
+
+  release:
+    needs: check-release-credentials
+    runs-on: [self-hosted, macOS, unity-webgl]
+    timeout-minutes: 180
+    concurrency:
+      group: webgl-release
+      queue: max
+    defaults:
+      run:
+        shell: bash
+        working-directory: aurayale-web
+    steps:
+      - name: Check out the latest website main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          path: aurayale-web
+          persist-credentials: false
+      - name: Check out Unity master and its submodules
+        uses: actions/checkout@v6
+        with:
+          repository: MustaverseDigital/gemfi-gaming
+          ref: master
+          path: gemfi-gaming
+          submodules: recursive
+          token: ${{ secrets.UNITY_SOURCE_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Build and import the selected edition
+        env:
+          EDITION: ${{ inputs.edition }}
+          UNITY_EDITOR_PATH: ${{ vars.UNITY_EDITOR_PATH }}
+        run: |
+          case "$EDITION" in
+            exhibition)
+              build_commands=(build:exhibition)
+              release_paths=(public/ExhibitionBuild)
+              ;;
+            account)
+              build_commands=(build:unity)
+              release_paths=(public/Build webgl-release.json)
+              ;;
+            both)
+              build_commands=(build:exhibition build:unity)
+              release_paths=(public/ExhibitionBuild public/Build webgl-release.json)
+              ;;
+            *) echo "Unknown edition: $EDITION" >&2; exit 1 ;;
+          esac
+
+          for build_command in "${build_commands[@]}"; do
+            corepack pnpm "$build_command"
+          done
+          if [[ "$EDITION" != exhibition ]]; then
+            printf '{\n  "accountEnabled": true\n}\n' > webgl-release.json
+          fi
+          git add -A -- "${release_paths[@]}"
+      - name: Print Unity logs on build failure
+        if: failure()
+        run: |
+          for log in ../gemfi-gaming/Logs/aurayale-*-build.log; do
+            if [[ -f "$log" ]]; then tail -n 100 "$log"; fi
+          done
+      - name: Test and build the website
+        env:
+          NEXT_PUBLIC_PRIVY_APP_ID: ${{ vars.NEXT_PUBLIC_PRIVY_APP_ID || 'clpispdty00ycl80fpueukbhl' }}
+        run: |
+          corepack pnpm install --frozen-lockfile
+          corepack pnpm test
+          corepack pnpm typecheck
+          corepack pnpm build
+      - name: Open the production release pull request
+        env:
+          EDITION: ${{ inputs.edition }}
+          GH_TOKEN: ${{ secrets.WEBGL_RELEASE_TOKEN }}
+        run: |
+          if git diff --cached --quiet; then
+            echo "No WebGL release files changed."
+            exit 0
+          fi
+          : "${GH_TOKEN:?Set the WEBGL_RELEASE_TOKEN secret}"
+
+          branch="release/webgl-$EDITION-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          title="Release WebGL $EDITION"
+          unity_sha=$(git -C ../gemfi-gaming rev-parse HEAD)
+          identity=$(gh api user --jq '"\(.id) \(.login)"')
+          read -r user_id user_login <<< "$identity"
+          git -c user.name="$user_login" -c user.email="$user_id+$user_login@users.noreply.github.com" \
+            commit -m "$title"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
+            push origin "HEAD:refs/heads/$branch"
+
+          body=$(mktemp)
+          trap 'rm -f "$body"' EXIT
+          printf 'Unity source `%s`\n\nAfter merge, Vercel deploys `main` and Actions verifies the live manifests and mobile archives.\n\n[Build run](%s/%s/actions/runs/%s)\n' \
+            "$unity_sha" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$body"
+          pr_url=$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+            --title "$title" --body-file "$body")
+          printf '[%s](%s)\n' "$title" "$pr_url" >> "$GITHUB_STEP_SUMMARY"
+
+  verify-production:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: webgl-verify-production
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Wait for Vercel and verify the live release
+        run: node scripts/verify-webgl-release.mjs https://www.mustaversegames.xyz --wait

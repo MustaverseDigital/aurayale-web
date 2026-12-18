@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, Layers3, ScanLine, Ticket } from "lucide-react";
 import { DropmatchWordmark } from "../components/landing/DropmatchWordmark";
 import styles from "../styles/dropmatch.module.css";
+import webglRelease from "../../webgl-release.json";
 
 const assets = "/images/dropmatch";
 const url = "https://www.mustaversegames.xyz/dropmatch";
@@ -24,7 +25,10 @@ const moments = [
   ["tap", "感應重播", "規劃用手機隔著封裝感應 NFC，就能和朋友一起重看那一局。"],
 ];
 
-function PlayExhibition() {
+function PlayAurayale() {
+  if (webglRelease.accountEnabled) {
+    return <Link className={styles.primary} href="/battle" prefetch={false}>登入奧拉遠征 <ArrowRight size={18} aria-hidden="true" /></Link>;
+  }
   // eslint-disable-next-line @next/next/no-html-link-for-pages
   return <a className={styles.primary} href="/exhibition">試玩奧拉遠征 <ArrowRight size={18} aria-hidden="true" /></a>;
 }
@@ -72,7 +76,7 @@ export default function DropmatchPage() {
               <p className={styles.statement}>這一季，<br />和你推的偶像同場打牌。</p>
               <p className={styles.heroText}>帶著本季卡組，在《奧拉遠征》接下挑戰。決賽裡扭轉勝負的那一手，還有機會成為一張能重播的親簽卡。</p>
               <div className={styles.actions}>
-                <PlayExhibition />
+                <PlayAurayale />
                 <a className={styles.secondary} href="#season">看看怎麼參加 <ArrowDown size={15} aria-hidden="true" /></a>
               </div>
             </div>
@@ -138,8 +142,8 @@ export default function DropmatchPage() {
 
         <section className={styles.join}>
           <div className={styles.next}>
-            <div><h2>下一局，換你出牌。</h2><p className={styles.intro}>進入《奧拉遠征》展場版，從你的第一手牌開始。</p></div>
-            <PlayExhibition />
+            <div><h2>下一局，換你出牌。</h2><p className={styles.intro}>{webglRelease.accountEnabled ? "登入《奧拉遠征》，從你的第一手牌開始。" : "進入《奧拉遠征》展場版，從你的第一手牌開始。"}</p></div>
+            <PlayAurayale />
           </div>
         </section>
       </main>

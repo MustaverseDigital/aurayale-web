@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import Link from "next/link";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, Check, ShieldCheck } from "lucide-react";
@@ -6,6 +7,7 @@ import { LandingLayout } from "../components/landing/LandingLayout";
 import { HeroMedia } from "../components/landing/HeroMedia";
 import { MosaicImage } from "../components/landing/MosaicImage";
 import { Reveal, Rule, Section } from "../components/landing/primitives";
+import webglRelease from "../../webgl-release.json";
 
 const TRAILER_URL = "https://youtu.be/UFAOxXTXFuo";
 
@@ -68,14 +70,20 @@ export default function AurayalePage() {
               {t("site.aurayale.hero.body")}
             </p>
             <div
-              className="mv-enter flex flex-col gap-3 sm:flex-row"
+              className="mv-enter flex flex-col gap-3 sm:flex-row sm:flex-wrap"
               style={{ ["--mv-d" as string]: "420ms" }}
             >
+              {webglRelease.accountEnabled && (
+                <Link href="/battle" prefetch={false} className="mv-btn mv-btn--accent">
+                  {t("site.aurayale.hero.ctaPrimary")}
+                  <ArrowRight className="mv-btn__arrow h-4 w-4" strokeWidth={2} />
+                </Link>
+              )}
               {/* A full navigation releases the account SDKs before the demo starts. */}
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-              <a href="/exhibition" className="mv-btn mv-btn--accent">
+              <a href="/exhibition" className={webglRelease.accountEnabled ? "mv-btn mv-btn--ghost" : "mv-btn mv-btn--accent"}>
                 {t("exhibition.title")}
-                <ArrowRight className="mv-btn__arrow h-4 w-4" strokeWidth={2} />
+                {!webglRelease.accountEnabled && <ArrowRight className="mv-btn__arrow h-4 w-4" strokeWidth={2} />}
               </a>
               <a
                 href={TRAILER_URL}
@@ -250,11 +258,18 @@ export default function AurayalePage() {
               <p className="mv-lead mt-6">{t("site.aurayale.cta.body")}</p>
             </div>
             <div className="md:col-start-10 md:col-span-3 md:justify-self-end">
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-              <a href="/exhibition" className="mv-btn mv-btn--accent w-full sm:w-auto">
-                {t("exhibition.title")}
-                <ArrowRight className="mv-btn__arrow h-4 w-4" strokeWidth={2} />
-              </a>
+              {webglRelease.accountEnabled ? (
+                <Link href="/battle" prefetch={false} className="mv-btn mv-btn--accent w-full sm:w-auto">
+                  {t("site.aurayale.cta.button")}
+                  <ArrowRight className="mv-btn__arrow h-4 w-4" strokeWidth={2} />
+                </Link>
+              ) : (
+                // eslint-disable-next-line @next/next/no-html-link-for-pages
+                <a href="/exhibition" className="mv-btn mv-btn--accent w-full sm:w-auto">
+                  {t("exhibition.title")}
+                  <ArrowRight className="mv-btn__arrow h-4 w-4" strokeWidth={2} />
+                </a>
+              )}
               <p className="mv-label mt-4 md:text-right">Browser &amp; VR Compatible</p>
             </div>
           </div>

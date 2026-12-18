@@ -19,12 +19,12 @@ import type { UnityBuildVersion } from "../hooks/useUnityBuildVersion";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { useLogin } from "../hooks/useLogin";
+import webglRelease from "../../webgl-release.json";
 
-// Keep account battle closed during the exhibition. Pages Router also checks
-// this redirect during client-side navigation from profile and deck pages.
-export const getServerSideProps: GetServerSideProps = async () => ({
-  redirect: { destination: "/exhibition", permanent: false },
-});
+// Pages Router also checks the release setting during client-side navigation.
+export const getServerSideProps = (async () => webglRelease.accountEnabled
+  ? { props: {} }
+  : { redirect: { destination: "/exhibition", permanent: false } }) satisfies GetServerSideProps;
 
 type RewardToastData = {
   claimed: ClaimedReward[];
