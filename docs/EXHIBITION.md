@@ -1,8 +1,10 @@
 # Offline exhibition demo
 
-The account-free demo is `/exhibition`. The Aurayale page links to it with a full document navigation. It uses a separate Unity player and does not mount Privy, Wagmi, account state, advertisements, or reward claims. During the exhibition, `/battle` temporarily redirects to `/exhibition`.
+The account-free demo is `/exhibition`. The Aurayale page links to it with a full document navigation. It uses a separate Unity player and does not mount Privy, Wagmi, account state, advertisements, or reward claims. When `accountEnabled` in `webgl-release.json` is false, `/battle` temporarily redirects to `/exhibition`.
 
 ## Build and import
+
+For CI builds and production releases, see [the three WebGL release commands](WEBGL_DEPLOYMENT.md#用-github-actions-發布).
 
 With the Unity Editor closed:
 
