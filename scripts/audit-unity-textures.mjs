@@ -126,6 +126,19 @@ function texturesInAsset(bytes, asset) {
   return textures;
 }
 
+// Mobile textures may be at most 1024 px, except these (Texture2D name → max px).
+// Keep in step with gemfi-gaming WebGLBuild.MobileMaxTextureSizeExemptions:
+// full-screen backgrounds were stretched ~2x on DPR 3 phones at 1024. The CJK
+// fallback font's pre-baked atlases (FontGlyphCoverage) are Alpha8 font data,
+// not imported textures, so the 1024 importer cap never applied to them.
+export const MOBILE_OVERSIZE_ALLOWLIST = new Map([
+  ["T_UI_Background_M1", 2048],
+  ["T_UI_Background_Noxcat", 2048],
+  ["ui_Title_Bg", 2048],
+  ["NotoSansTC-Regular SDF Atlas", 2048],
+  ["NotoSansTC-Regular SDF Atlas 1", 2048],
+]);
+
 export function auditUnityTextures(decodedData, { mobile = false } = {}) {
   if (!decodedData.subarray(0, 16).toString().startsWith("UnityWebData1.0")) throw new Error("Expected UnityWebData1.0");
   const r = new Reader(decodedData, 16);
@@ -145,15 +158,21 @@ export function auditUnityTextures(decodedData, { mobile = false } = {}) {
   for (const t of textures) formats[t.format] = (formats[t.format] || 0) + 1;
   const astc = textures.filter(t => t.format >= 48 && t.format <= 53);
   const desktopOnly = textures.filter(t => [10, 12, 24, 25, 26, 27, 28, 29].includes(t.format));
-  const oversized = textures.filter(t => t.width > 1024 || t.height > 1024);
+  const aboveDefaultLimit = textures.filter(t => Math.max(t.width, t.height) > 1024);
+  const exceedsMobileLimit = t => Math.max(t.width, t.height) > (MOBILE_OVERSIZE_ALLOWLIST.get(t.name) ?? 1024);
+  const oversized = aboveDefaultLimit.filter(exceedsMobileLimit);
+  const allowedOversize = aboveDefaultLimit
+    .filter(t => !exceedsMobileLimit(t))
+    .map(t => `${t.name} ${t.width}x${t.height}`);
   if (mobile && (astc.length === 0 || desktopOnly.length > 0 || oversized.length > 0))
-    throw new Error(`Mobile texture audit failed: ASTC=${astc.length}, desktop-only=${desktopOnly.length}, over1024=${oversized.length}; ${desktopOnly.concat(oversized).slice(0, 8).map(t => t.name).join(", ")}`);
+    throw new Error(`Mobile texture audit failed: ASTC=${astc.length}, desktop-only=${desktopOnly.length}, over-limit=${oversized.length}; ${desktopOnly.concat(oversized).slice(0, 8).map(t => t.name).join(", ")}`);
   return {
     schema: "unity-6000.3-texture2d-v1",
     textureCount: textures.length,
     astcCount: astc.length,
     desktopOnlyCount: desktopOnly.length,
     oversizedCount: oversized.length,
+    allowedOversize,
     serializedImageBytes: textures.reduce((sum, t) => sum + t.imageBytes, 0),
     unityFsBytes: body.length,
     formats,

@@ -62,7 +62,10 @@ async function verifyPlayer(root, buildId, mobile) {
   assert.equal(bytes.length, expected.bytes, `Size mismatch at ${url.pathname}`);
   assert.equal(createHash("sha256").update(bytes).digest("hex"), expected.sha256, `SHA-256 mismatch at ${url.pathname}`);
   const audit = auditUnityTextures(brotliDecompressSync(bytes), { mobile: true });
-  console.log(`${directory}: ${audit.astcCount} ASTC textures, no DXT/BC or dimensions above 1024`);
+  console.log(`${directory}: ${audit.astcCount} ASTC textures, no DXT/BC, ${audit.oversizedCount} over limit`);
+  if (audit.allowedOversize.length > 0) {
+    console.log(`Allowed above 1024: ${audit.allowedOversize.join(", ")}`);
+  }
 }
 
 const { accountEnabled } = await localJson("webgl-release.json");

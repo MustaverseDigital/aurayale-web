@@ -10,7 +10,20 @@ test.each([10, 12, 24, 25, 26, 27, 28, 29])("rejects desktop texture format %s e
   expect(() => auditUnityTextures(textureArchive(format), { mobile: true })).toThrow("Mobile texture audit failed");
 });
 test("rejects oversized ASTC textures", () => {
-  expect(() => auditUnityTextures(textureArchive(50, 2048), { mobile: true })).toThrow("over1024=1");
+  expect(() => auditUnityTextures(textureArchive(50, 2048), { mobile: true })).toThrow("over-limit=1");
+});
+test.each([
+  "T_UI_Background_M1",
+  "T_UI_Background_Noxcat",
+  "ui_Title_Bg",
+  "NotoSansTC-Regular SDF Atlas",
+  "NotoSansTC-Regular SDF Atlas 1",
+])("allows listed texture %s up to 2048", name => {
+  expect(auditUnityTextures(textureArchive(50, 2048, name), { mobile: true }))
+    .toMatchObject({ oversizedCount: 0, allowedOversize: [`${name} 2048x512`] });
+});
+test("rejects listed textures above their allowance", () => {
+  expect(() => auditUnityTextures(textureArchive(50, 4096, "ui_Title_Bg"), { mobile: true })).toThrow("over-limit=1");
 });
 test("rejects truncated data rather than assuming it passed", () => {
   expect(() => auditUnityTextures(textureArchive().subarray(0, 100), { mobile: true })).toThrow();
