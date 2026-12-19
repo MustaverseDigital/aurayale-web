@@ -1,0 +1,67 @@
+{
+  "unityVersion": "6000.3.1f1",
+  "builtAt": "2026-12-19T02:31:28.0031550Z",
+  "authMode": "website",
+  "exhibition": false,
+  "variant": "mobile-astc",
+  "textureCompression": "astc",
+  "maxTextureSize": 1024,
+  "convertedDxtOverrides": 529,
+  "sharpAstcTextures": 201,
+  "cappedTextures": 41,
+  "maxTextureSizeExemptions": [
+    "Assets/Art/Environment/Table/Textures/T_UI_Background_M1.png",
+    "Assets/Art/Environment/Table/Textures/T_UI_Background_Noxcat.png",
+    "Assets/Art/UI/Lobby/NoPacked/ui_Title_Bg.png"
+  ],
+  "scenes": [
+    "Assets/AuraBattle/Scenes/Title.unity",
+    "Assets/AuraBattle/Scenes/InGameTutorial.unity",
+    "Assets/AuraBattle/Scenes/InGame.unity",
+    "Assets/AuraBattle/Scenes/OutGame.unity"
+  ],
+  "textureAudit": {
+    "schema": "unity-6000.3-texture2d-v1",
+    "textureCount": 1080,
+    "astcCount": 997,
+    "desktopOnlyCount": 0,
+    "oversizedCount": 0,
+    "allowedOversize": [
+      "NotoSansTC-Regular SDF Atlas 1 2048x2048",
+      "ui_Title_Bg 1300x2048",
+      "NotoSansTC-Regular SDF Atlas 2048x2048",
+      "T_UI_Background_M1 1024x2048",
+      "T_UI_Background_Noxcat 1024x2048"
+    ],
+    "serializedImageBytes": 179390966,
+    "unityFsBytes": 239195097,
+    "formats": {
+      "1": 54,
+      "3": 4,
+      "4": 24,
+      "48": 263,
+      "50": 734,
+      "63": 1
+    }
+  },
+  "buildId": "20261219-1056-eccc038cbc46",
+  "compression": "brotli",
+  "files": {
+    "Build.loader.js": {
+      "bytes": 117893,
+      "sha256": "873e004169d82937845fca6d1cf8e797414844151acebc3d6b82412a88ab765b"
+    },
+    "Build.data.unityweb": {
+      "bytes": 80448887,
+      "sha256": "9928b7eace5278ca929ebff5e7cf5499242c2eea1649d311733f00e9111167eb"
+    },
+    "Build.framework.unityweb": {
+      "bytes": 88064,
+      "sha256": "5d51022db55494e0aaa2c091fca1a9deb8d6e3731c5979f64e953521c437e66c"
+    },
+    "Build.wasm.unityweb": {
+      "bytes": 11524518,
+      "sha256": "5135c9a1fd0bdecb6a8f9f531cbb6731ea0051174b5250ddd7201c0598f76258"
+    }
+  }
+}
