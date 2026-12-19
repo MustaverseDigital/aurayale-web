@@ -1,11 +1,12 @@
 // Minimal Unity 6 release-format archive with one Texture2D. Independent of
 // the parser, so malformed formats/headers exercise the publishing gate.
-export function textureArchive(format = 50, width = 512) {
+export function textureArchive(format = 50, width = 512, textureName = "Test") {
   const u32 = (n, be = false) => { const b = Buffer.alloc(4); be ? b.writeUInt32BE(n) : b.writeUInt32LE(n); return b; };
   const u64 = (n, be = false) => { const b = Buffer.alloc(8); be ? b.writeBigUInt64BE(BigInt(n)) : b.writeBigUInt64LE(BigInt(n)); return b; };
   const str = (s) => Buffer.from(s + "\0");
   const pad = (n, align) => Buffer.alloc((align - n % align) % align);
-  const texture = Buffer.concat([u32(4), Buffer.from("Test"), u32(0), u32(width), u32(512), u32(16), u32(0), u32(format), u32(1)]);
+  const nameBytes = Buffer.from(textureName);
+  const texture = Buffer.concat([u32(nameBytes.length), nameBytes, pad(nameBytes.length, 4), u32(0), u32(width), u32(512), u32(16), u32(0), u32(format), u32(1)]);
   const typeInfo = Buffer.concat([str("6000.3.1f1"), u32(20), Buffer.from([0]), u32(1), u32(28), Buffer.alloc(19), u32(1)]);
   const objectInfo = Buffer.concat([u64(1), u64(0), u32(texture.length), u32(0)]);
   const metadata = Buffer.concat([typeInfo, pad(48 + typeInfo.length, 4), objectInfo]);
