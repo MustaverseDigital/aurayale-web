@@ -198,21 +198,30 @@ export type UserGemsResponse = GemItem[];
  */
 export interface UserGemDeckResponse {
   deck: number[];
+  userCardIds?: number[];
+  deckRevision?: number;
+  migrationStatus?: 'EMPTY' | 'MAPPABLE' | 'NEEDS_REPAIR' | 'MIGRATED';
 }
 
-/**
- * 更新用戶寶石牌組請求
- */
-export interface UpdateGemDeckRequest {
-  gems: number[];
+export interface OwnedCard {
+  id: number;
+  cardId: number;
+  definition: { gameKey: string; legacyGemId: number | null };
+  level: number;
+  slots: unknown[];
+  sameCardShards: string;
 }
 
-/**
- * 更新用戶寶石牌組回應
- */
-export interface UpdateGemDeckResponse {
-  deck: number[];
+export interface OwnedCardPage {
+  items: OwnedCard[];
+  page: number;
+  limit: number;
+  hasNextPage: boolean;
 }
+
+export type UpdateGemDeckRequest =
+  | { gems: number[] }
+  | { userCardIds: number[]; expectedRevision: number };
 
 /**
  * 用戶資訊（基於 API 登入回應構建）
@@ -383,8 +392,10 @@ export interface SimulateAdCallbackResponse {
 export interface ClaimedReward {
   source: string;
   rewardType: string;
+  pendingRewardId?: number;
+  operationId?: string;
   rewardValue: {
-    amount: number;
+    amount?: number | string;
     [key: string]: unknown;
   };
 }

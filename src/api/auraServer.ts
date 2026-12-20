@@ -13,7 +13,8 @@ import type {
   UserGemsResponse,
   UserGemDeckResponse,
   UpdateGemDeckRequest,
-  UpdateGemDeckResponse,
+  OwnedCard,
+  OwnedCardPage,
   ActiveOrdersQueryParams,
   ActiveOrdersResponse,
   OrderDetailResponse,
@@ -123,31 +124,64 @@ export async function getUserGems(jwt: string): Promise<UserGemsResponse> {
   return data;
 }
 
-export async function getUserDeck(jwt: string): Promise<number[]> {
+export async function getUserDeckView(jwt: string): Promise<UserGemDeckResponse> {
   const response = await fetch(`${BASE_URL}/user/gem-deck`, {
     signal: AbortSignal.timeout(30_000),
     headers: { Authorization: `Bearer ${jwt}` },
   });
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || 'Failed to get gem deck');
-  return (data as UserGemDeckResponse).deck;
+  return data;
+}
+
+export async function getUserDeck(jwt: string): Promise<number[]> {
+  return (await getUserDeckView(jwt)).deck;
+}
+
+export async function getOwnedCards(jwt: string): Promise<OwnedCard[]> {
+  const cards: OwnedCard[] = [];
+  for (let page = 1; ; page++) {
+    const response = await fetch(`${BASE_URL}/cards?page=${page}&limit=100`, {
+      signal: AbortSignal.timeout(30_000),
+      headers: { Authorization: `Bearer ${jwt}` },
+    });
+    if (!response.ok) throw new Error(`Failed to get owned cards (HTTP ${response.status})`);
+    const data = (await response.json()) as OwnedCardPage;
+    cards.push(...data.items);
+    if (!data.hasNextPage) return cards;
+  }
+}
+
+export class DeckRevisionConflict extends Error {
+  constructor(readonly current: UserGemDeckResponse) {
+    super('DECK_REVISION_CONFLICT');
+  }
 }
 
 export async function editGemDeck(
   jwt: string,
-  deckArray: number[]
-): Promise<number[]> {
+  request: UpdateGemDeckRequest
+): Promise<UserGemDeckResponse> {
+  const ids = 'gems' in request ? request.gems : request.userCardIds;
+  if (ids.length !== 10 || new Set(ids).size !== 10 ||
+      ids.some(id => !Number.isSafeInteger(id) || id <= 0)) {
+    throw new Error('Select 10 distinct owned cards.');
+  }
+
   const response = await fetch(`${BASE_URL}/user/gem-deck`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${jwt}`,
     },
-    body: JSON.stringify({ gems: deckArray } as UpdateGemDeckRequest),
+    body: JSON.stringify(request),
   });
   const data = await response.json();
+  if (response.status === 409 && data.error === 'DECK_REVISION_CONFLICT') {
+    throw new DeckRevisionConflict(data);
+  }
   if (!response.ok) throw new Error(data.error || 'Failed to update gem deck');
-  return (data as UpdateGemDeckResponse).deck;
+  return data;
 }
 
 /**
@@ -305,13 +339,19 @@ export async function simulateAdCallback(
 /**
  * 領取已建立的 PendingReward（需帶登入 JWT）
  */
-export async function claimReward(jwt: string): Promise<ClaimRewardResponse> {
+export async function claimReward(
+  jwt: string,
+  { pendingRewardIds, idempotencyKey = crypto.randomUUID() }:
+    { pendingRewardIds?: number[]; idempotencyKey?: string } = {}
+): Promise<ClaimRewardResponse> {
   const response = await fetch(`${BASE_URL}/reward/claim`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${jwt}`,
+      'Idempotency-Key': idempotencyKey,
     },
+    body: JSON.stringify({ pendingRewardIds }),
   });
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || 'Claim reward failed');
