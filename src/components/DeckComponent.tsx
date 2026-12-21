@@ -1,6 +1,6 @@
 import React from "react";
 import { GemItem } from "../api/auraServer";
-import { getCardImagePath } from "../lib/utils";
+import { CardThumbnail } from "./CardThumbnail";
 
 interface DeckComponentProps {
   currentDeck: number[];
@@ -42,9 +42,9 @@ const DeckComponent: React.FC<DeckComponentProps> = ({
                   }}
                   title={useSelected ? "Click to remove" : ""}
                 >
-                  <img
-                    src={getCardImagePath(card.id)}
-                    alt={card.metadata.name}
+                  <CardThumbnail
+                    id={card.id}
+                    name={card.metadata?.name || `Card ${card.id}`}
                     className="w-full aspect-[3/4] object-contain rounded mb-1"
                   />
                 </div>
