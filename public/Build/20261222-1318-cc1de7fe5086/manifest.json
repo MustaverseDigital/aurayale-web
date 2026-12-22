@@ -1,0 +1,67 @@
+{
+  "unityVersion": "6000.3.1f1",
+  "builtAt": "2026-12-22T05:16:42.3280570Z",
+  "authMode": "website",
+  "exhibition": false,
+  "variant": "mobile-astc",
+  "textureCompression": "astc",
+  "maxTextureSize": 1024,
+  "convertedDxtOverrides": 529,
+  "sharpAstcTextures": 201,
+  "cappedTextures": 41,
+  "maxTextureSizeExemptions": [
+    "Assets/Art/Environment/Table/Textures/T_UI_Background_M1.png",
+    "Assets/Art/Environment/Table/Textures/T_UI_Background_Noxcat.png",
+    "Assets/Art/UI/Lobby/NoPacked/ui_Title_Bg.png"
+  ],
+  "scenes": [
+    "Assets/AuraBattle/Scenes/Title.unity",
+    "Assets/AuraBattle/Scenes/InGameTutorial.unity",
+    "Assets/AuraBattle/Scenes/InGame.unity",
+    "Assets/AuraBattle/Scenes/OutGame.unity"
+  ],
+  "textureAudit": {
+    "schema": "unity-6000.3-texture2d-v1",
+    "textureCount": 1080,
+    "astcCount": 997,
+    "desktopOnlyCount": 0,
+    "oversizedCount": 0,
+    "allowedOversize": [
+      "NotoSansTC-Regular SDF Atlas 1 2048x2048",
+      "ui_Title_Bg 1300x2048",
+      "NotoSansTC-Regular SDF Atlas 2048x2048",
+      "T_UI_Background_M1 1024x2048",
+      "T_UI_Background_Noxcat 1024x2048"
+    ],
+    "serializedImageBytes": 179390966,
+    "unityFsBytes": 239195097,
+    "formats": {
+      "1": 54,
+      "3": 4,
+      "4": 24,
+      "48": 263,
+      "50": 734,
+      "63": 1
+    }
+  },
+  "buildId": "20261222-1318-cc1de7fe5086",
+  "compression": "brotli",
+  "files": {
+    "Build.loader.js": {
+      "bytes": 117893,
+      "sha256": "c5fbade11b7f3902da357ba42d1ff932eb162888bd0dae697101251c5e1dbe03"
+    },
+    "Build.data.unityweb": {
+      "bytes": 80440178,
+      "sha256": "41f23ef9199e081ea0ceb0a670aabf6fd776f06434d60f7084a663c62d70f508"
+    },
+    "Build.framework.unityweb": {
+      "bytes": 88085,
+      "sha256": "de48f7bcbdaeafddffb992e4de317da04976c07f18fcba5a47988a459ea98ed7"
+    },
+    "Build.wasm.unityweb": {
+      "bytes": 11569415,
+      "sha256": "4ae5dbf2e0c74c03056f5a7e7f086ce89588c0ab2e949811856b8cc3114a0aaf"
+    }
+  }
+}
