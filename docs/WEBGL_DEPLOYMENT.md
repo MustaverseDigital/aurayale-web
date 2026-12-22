@@ -1,31 +1,31 @@
 # Unity WebGL → /battle
 
-## 用 GitHub Actions 發布
+## 本機發行並開發布 PR
 
-在兩個 repo 的任一目錄執行對應指令。
+在 `aurayale-web` 執行。建置機需要 Unity **6000.3.1f1**、WebGL Build Support、Node 22、Corepack 與 GitHub CLI。GitHub 登入帳號須對網站有寫入權限，也須能讀取 Unity 及 DEAL submodule。可加上 `--github-user USER` 選擇這次發布的既有 GitHub 帳號。
 
 ```sh
-# 展覽版 /exhibition
-gh workflow run release-webgl.yml -R MustaverseDigital/aurayale-web --ref main -f edition=exhibition
-
 # 正式帳號版 /battle
-gh workflow run release-webgl.yml -R MustaverseDigital/aurayale-web --ref main -f edition=account
+bash scripts/release-webgl-local.sh account
 
-# 同一次發布更新兩個版本
-gh workflow run release-webgl.yml -R MustaverseDigital/aurayale-web --ref main -f edition=both
+# 展覽版 /exhibition
+bash scripts/release-webgl-local.sh exhibition
+
+# 同一次發布更新兩版
+bash scripts/release-webgl-local.sh both
 ```
 
-Actions 從 `gemfi-gaming/master` 建置所選版本，每版包含桌機 DXT 和手機 ASTC，並驗證實際的手機貼圖封裝。`both` 依序執行兩次 Unity 建置，避免同一個專案同時被兩個 Editor 使用。兩版都建置成功、網站測試與建置通過後，才會開一份發布 PR。PR 合併到網站 `main` 後，Vercel 自動上線，Actions 再核對正式站的版本清單、Brotli 與快取標頭，以及實際下載的 ASTC 封裝和 SHA-256。PR 和正式站驗證結果可在 Actions 查看。
+腳本使用隔離 checkout，預設建置遠端 Unity `master` 與網站 `main`，並驗證實際手機 ASTC 封裝。網站測試、型別檢查與 production build 通過後，才提交所選產物並開發布 PR。帳號版發布會將 `accountEnabled` 設為 `true`。合併後由 Vercel 部署，GitHub Actions 使用 GitHub-hosted runner 驗證正式站。
 
-`account` 和 `both` 會在發布 PR 將 `webgl-release.json` 的 `accountEnabled` 設為 `true`，開放 `/battle` 登入。`exhibition` 只更新展覽包。需要重新暫停帳號版時，把同一設定改為 `false` 並合併，即會恢復 `/battle` 到 `/exhibition` 的暫時轉址。
+已有建好的玩家包時，可直接匯入對應版別的 Desktop 和 MobileASTC。帳號版需要 `Builds/AurayaleWeb`，展覽版需要 `Builds/AurayaleExhibition`。
 
-首次啟用需要把 workflow 合併到網站 `main`，並在 `aurayale-web` 的 Actions 設定下列項目。
+```sh
+bash scripts/release-webgl-local.sh account --from-builds /path/to/gemfi-gaming/Builds
+```
 
-- 一台帶有 `unity-webgl` 標籤的 self-hosted macOS runner，安裝並啟用 Unity **6000.3.1f1**、WebGL Build Support 和 `gh`。Unity 安裝於自訂位置時，設定 Actions 變數 `UNITY_EDITOR_PATH`。
-- `UNITY_SOURCE_TOKEN` 需能讀取 `gemfi-gaming` 與 `DEAL-core` 的 Contents。
-- `WEBGL_RELEASE_TOKEN` 需能寫入 `aurayale-web` 的 Contents 與 Pull requests。使用具備網站發布權限的 GitHub 帳號發行的 fine-grained PAT，讓發布 PR 正常觸發現有 CI。
+取用指定 Unity 提交時加上 `--unity-ref REF`，或以 `--web-ref REF` 加入以最新網站 `main` 為基礎的已提交修改。腳本會印出隔離工作目錄。推送或開 PR 失敗時可從該目錄續接。
 
-需要手動重跑正式站檢查時，從預期上線版本的網站 checkout 執行下列指令。真帳號登入、展覽離線流程和 iPhone 測試依後面的驗收步驟進行。
+需要手動重跑正式站檢查時，從預期上線版本的網站 checkout 執行下列指令。
 
 ```sh
 node scripts/verify-webgl-release.mjs https://www.mustaversegames.xyz
