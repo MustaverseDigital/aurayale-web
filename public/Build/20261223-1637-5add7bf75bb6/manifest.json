@@ -1,0 +1,67 @@
+{
+  "unityVersion": "6000.3.1f1",
+  "builtAt": "2026-12-23T08:36:07.1223000Z",
+  "authMode": "website",
+  "exhibition": false,
+  "variant": "mobile-astc",
+  "textureCompression": "astc",
+  "maxTextureSize": 1024,
+  "convertedDxtOverrides": 529,
+  "sharpAstcTextures": 201,
+  "cappedTextures": 41,
+  "maxTextureSizeExemptions": [
+    "Assets/Art/Environment/Table/Textures/T_UI_Background_M1.png",
+    "Assets/Art/Environment/Table/Textures/T_UI_Background_Noxcat.png",
+    "Assets/Art/UI/Lobby/NoPacked/ui_Title_Bg.png"
+  ],
+  "scenes": [
+    "Assets/AuraBattle/Scenes/Title.unity",
+    "Assets/AuraBattle/Scenes/InGameTutorial.unity",
+    "Assets/AuraBattle/Scenes/InGame.unity",
+    "Assets/AuraBattle/Scenes/OutGame.unity"
+  ],
+  "textureAudit": {
+    "schema": "unity-6000.3-texture2d-v1",
+    "textureCount": 1080,
+    "astcCount": 997,
+    "desktopOnlyCount": 0,
+    "oversizedCount": 0,
+    "allowedOversize": [
+      "NotoSansTC-Regular SDF Atlas 1 2048x2048",
+      "ui_Title_Bg 1300x2048",
+      "NotoSansTC-Regular SDF Atlas 2048x2048",
+      "T_UI_Background_M1 1024x2048",
+      "T_UI_Background_Noxcat 1024x2048"
+    ],
+    "serializedImageBytes": 179390966,
+    "unityFsBytes": 239194761,
+    "formats": {
+      "1": 54,
+      "3": 4,
+      "4": 24,
+      "48": 263,
+      "50": 734,
+      "63": 1
+    }
+  },
+  "buildId": "20261223-1637-5add7bf75bb6",
+  "compression": "brotli",
+  "files": {
+    "Build.loader.js": {
+      "bytes": 117893,
+      "sha256": "fb5330bac63c8a1a14f7e5fef18e683688b911b2bf02b9431db6b9c81cfff312"
+    },
+    "Build.data.unityweb": {
+      "bytes": 80443873,
+      "sha256": "9c085e73b426107c141719abba47490ada02508272d5cfa097462db64b28d2b5"
+    },
+    "Build.framework.unityweb": {
+      "bytes": 88101,
+      "sha256": "95898cf7d65a031c7dde31a6123e5e526c099689cafeea5f17a92b05d70f9847"
+    },
+    "Build.wasm.unityweb": {
+      "bytes": 11517090,
+      "sha256": "ed8a988bd15357be4bf2190f255c8edfc2f079476b561c66e270ddf0581a1145"
+    }
+  }
+}
