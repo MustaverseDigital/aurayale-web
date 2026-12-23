@@ -1,36 +1,39 @@
 {
   "unityVersion": "6000.3.1f1",
-  "builtAt": "2026-12-15T03:12:09.5537410Z",
+  "builtAt": "2026-12-23T09:48:21.5471170Z",
   "authMode": "local",
   "exhibition": true,
   "variant": "desktop",
   "textureCompression": "dxt",
   "maxTextureSize": 0,
   "convertedDxtOverrides": 0,
+  "sharpAstcTextures": 0,
+  "cappedTextures": 0,
+  "maxTextureSizeExemptions": [],
   "scenes": [
     "Assets/AuraBattle/Scenes/Title.unity",
     "Assets/AuraBattle/Scenes/InGameTutorial.unity",
     "Assets/AuraBattle/Scenes/InGame.unity",
     "Assets/AuraBattle/Scenes/OutGame.unity"
   ],
-  "buildId": "20261215-1117-d40d5953210d",
+  "buildId": "20261223-1757-ab1aaa6d1f5a",
   "compression": "brotli",
   "files": {
     "Build.loader.js": {
       "bytes": 117893,
-      "sha256": "2a2f488b60c3031bd18272ab63353bb1cded66c16beda9b84de28ab90ed5f627"
+      "sha256": "f7240b3fd5e42564e801c3ab6e2a1378b2d48c5e9c58636ee2d3767db9428a58"
     },
     "Build.data.unityweb": {
-      "bytes": 71489929,
-      "sha256": "8573854bf59a7b3445e47b457a10f2e90039ef73e411525bcfb7368ed45dc999"
+      "bytes": 83897545,
+      "sha256": "220180b6d2097dc9963a8a411fbd0f4451292fdf02b0d16b3da176c3e42323b6"
     },
     "Build.framework.unityweb": {
-      "bytes": 88090,
-      "sha256": "5cace0d42cce923c3a7dc1674992e6066ad25d0ff94ccab60a8f6079901d5da7"
+      "bytes": 88046,
+      "sha256": "e66439bd2624cc62be32fcc3bf4c9442be3cbe398a7ce5517d63f7cb50404872"
     },
     "Build.wasm.unityweb": {
-      "bytes": 11487213,
-      "sha256": "53e3c1b16235619b8d427eb838108678f3736dbf2e5e86aad5ff366c3c946069"
+      "bytes": 11508329,
+      "sha256": "c523080783e19ff2a27a6679e09152f33f81071658deb3ff1c980bcdcd40b073"
     }
   }
 }
