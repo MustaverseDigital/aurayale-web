@@ -1,0 +1,67 @@
+{
+  "unityVersion": "6000.3.1f1",
+  "builtAt": "2026-12-23T09:55:37.6921990Z",
+  "authMode": "local",
+  "exhibition": true,
+  "variant": "mobile-astc",
+  "textureCompression": "astc",
+  "maxTextureSize": 1024,
+  "convertedDxtOverrides": 529,
+  "sharpAstcTextures": 201,
+  "cappedTextures": 41,
+  "maxTextureSizeExemptions": [
+    "Assets/Art/Environment/Table/Textures/T_UI_Background_M1.png",
+    "Assets/Art/Environment/Table/Textures/T_UI_Background_Noxcat.png",
+    "Assets/Art/UI/Lobby/NoPacked/ui_Title_Bg.png"
+  ],
+  "scenes": [
+    "Assets/AuraBattle/Scenes/Title.unity",
+    "Assets/AuraBattle/Scenes/InGameTutorial.unity",
+    "Assets/AuraBattle/Scenes/InGame.unity",
+    "Assets/AuraBattle/Scenes/OutGame.unity"
+  ],
+  "textureAudit": {
+    "schema": "unity-6000.3-texture2d-v1",
+    "textureCount": 1080,
+    "astcCount": 997,
+    "desktopOnlyCount": 0,
+    "oversizedCount": 0,
+    "allowedOversize": [
+      "NotoSansTC-Regular SDF Atlas 1 2048x2048",
+      "ui_Title_Bg 1300x2048",
+      "NotoSansTC-Regular SDF Atlas 2048x2048",
+      "T_UI_Background_M1 1024x2048",
+      "T_UI_Background_Noxcat 1024x2048"
+    ],
+    "serializedImageBytes": 179390966,
+    "unityFsBytes": 239194761,
+    "formats": {
+      "1": 54,
+      "3": 4,
+      "4": 24,
+      "48": 263,
+      "50": 734,
+      "63": 1
+    }
+  },
+  "buildId": "20261223-1757-583eee412151",
+  "compression": "brotli",
+  "files": {
+    "Build.loader.js": {
+      "bytes": 117893,
+      "sha256": "f7240b3fd5e42564e801c3ab6e2a1378b2d48c5e9c58636ee2d3767db9428a58"
+    },
+    "Build.data.unityweb": {
+      "bytes": 80438624,
+      "sha256": "859aa08f79df400ac7064aa75e112f48ae5bb08c61b171237f488d8604222453"
+    },
+    "Build.framework.unityweb": {
+      "bytes": 88046,
+      "sha256": "e66439bd2624cc62be32fcc3bf4c9442be3cbe398a7ce5517d63f7cb50404872"
+    },
+    "Build.wasm.unityweb": {
+      "bytes": 11508329,
+      "sha256": "c523080783e19ff2a27a6679e09152f33f81071658deb3ff1c980bcdcd40b073"
+    }
+  }
+}
