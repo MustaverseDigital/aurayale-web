@@ -79,7 +79,7 @@ Both Unity canvases use `useUnitySingleTouch` and `touch-action: none`. The brow
 
 1. Open `/battle` or click Start Adventure on `/aurayale`.
 2. Sign in through the existing Privy app (email, Google, or wallet). Reloads restore the Privy session automatically.
-3. Exchange the Privy token at `/api/privy-login` using `bsc-testnet`; load the account's gems and deck. Shared login controls issue one request and share retry/error state.
+3. Exchange the Privy token at `/api/privy-login` using `bsc-testnet`; load the account's deck. Shared login controls issue one request and share retry/error state.
 4. Only after this succeeds, fetch version.json and mount the player.
 5. After Unity loads, send `WebBridge.SetPlayerInfoJson` with the backend JWT, player ID, name, and wallet address. Unity's PlayerSessionService/PostLoginPipeline fetches the backend deck. No stale localStorage.battleDeck is sent.
 6. Unity's Start button routes first-time players to the tutorial and returning players to the lobby using their server profile. Switching accounts clears the previous account's local tutorial/deck cache.

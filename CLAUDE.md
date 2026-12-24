@@ -45,7 +45,7 @@ Login type determines the chain, not the other way around:
 - **Google** login → `avax-fuji` (Avalanche Fuji, id 43113)
 - **Email / wallet-only** Privy auth has no AuraServer session; `UserContext.token` is set to the sentinel `"privy-auth-token"`.
 
-`useLogin` (`src/hooks/useLogin.ts`) is the single place that runs the Privy → AuraServer exchange (`POST /privy-login`) and hydrates `UserContext` with `{ token, userId, chainId, walletAddress, deck, gems, loginType, ... }`. `useChainSwitch` re-runs the same exchange against a different `chain_id` to swap chains; password-login users cannot switch chains because we do not retain credentials.
+`useLogin` (`src/hooks/useLogin.ts`) is the single place that runs the Privy → AuraServer exchange (`POST /privy-login`) and hydrates `UserContext` with `{ token, userId, chainId, walletAddress, deck, loginType, ... }`. `useChainSwitch` re-runs the same exchange against a different `chain_id` to swap chains; password-login users cannot switch chains because we do not retain credentials.
 
 Chain string ↔ EVM chain conversion lives in `src/lib/chainUtils.ts` (`getChainFromApiChainId`, `getEvmChainId`, `getDefaultChainForLoginType`). Treat `user.chainId` (an API string like `"soneium-testnet"`) as authoritative; derive numeric/EVM chain from it via these helpers.
 

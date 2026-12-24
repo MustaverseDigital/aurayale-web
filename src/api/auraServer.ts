@@ -10,7 +10,6 @@ import type {
   BindWalletConfirmRequest,
   BindWalletConfirmResponse,
   UnbindWalletResponse,
-  UserGemsResponse,
   UserGemDeckResponse,
   UpdateGemDeckRequest,
   OwnedCard,
@@ -20,7 +19,6 @@ import type {
   OrderDetailResponse,
   UserOrdersQueryParams,
   UserOrdersResponse,
-  GemItem,
   SimulateAdCallbackRequest,
   SimulateAdCallbackResponse,
   ClaimRewardResponse,
@@ -111,16 +109,6 @@ export async function unbindWallet(jwt: string): Promise<UnbindWalletResponse> {
   });
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || 'Unbind wallet failed');
-  return data;
-}
-
-export async function getUserGems(jwt: string): Promise<UserGemsResponse> {
-  const response = await fetch(`${BASE_URL}/user/gems`, {
-    signal: AbortSignal.timeout(30_000),
-    headers: { Authorization: `Bearer ${jwt}` },
-  });
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || 'Failed to get gems');
   return data;
 }
 

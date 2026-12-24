@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useRef } from "react"
 import { X, Loader2, Repeat2 } from "lucide-react"
 import { ChooseCardModal } from "./ChooseCardModal"
 import { useUser } from "../context/UserContext"
-import { getUserGems, GemItem } from "../api/auraServer"
+import { getOwnedCards } from "../api/auraServer"
 import { useAcceptTradeOrder } from "../hooks/useTradeOrder"
 import { useWallets, usePrivy } from "@privy-io/react-auth"
 import { useAccount, useSwitchChain } from "wagmi"
@@ -98,24 +98,37 @@ export function DetailTradeModal({ isOpen, onClose, tradeData, onSuccess }: Deta
     error: contractError,
   } = useAcceptTradeOrder()
 
-  // Fetch user gems from API
   useEffect(() => {
+    setWalletCards([])
+    setSelectedCard(null)
+    setSelectedCardId(null)
+    setIsChooseCardOpen(false)
+  }, [user?.token])
+
+  // Fetch owned cards from API
+  useEffect(() => {
+    let active = true
     if (isOpen && user?.token) {
-      getUserGems(user.token)
-        .then((gems: GemItem[]) => {
-          const cards = gems.map((gem) => ({
-            id: gem.id.toString(),
-            name: gem.metadata?.name || `Card ${gem.id}`,
-            image: getCardImagePath(gem.id),
-            quantity: gem.quantity,
-            owned: gem.quantity > 0,
-          }))
+      getOwnedCards(user.token)
+        .then((ownedCards) => {
+          if (!active) return
+          const cards = ownedCards.filter((card) => card.definition.legacyGemId !== null).map((card) => {
+            const id = String(card.definition.legacyGemId)
+            return {
+              id,
+              name: `Card #${id}`,
+              image: getCardImagePath(id),
+              quantity: 1,
+              owned: true,
+            }
+          })
           setWalletCards(cards)
         })
         .catch(() => {
           // Handle error silently
         })
     }
+    return () => { active = false }
   }, [isOpen, user?.token])
 
   // 根據 wantedTokenIds 過濾可用的卡片
@@ -327,6 +340,7 @@ export function DetailTradeModal({ isOpen, onClose, tradeData, onSuccess }: Deta
       </div>
 
       <ChooseCardModal
+        key={user?.token}
         isOpen={isChooseCardOpen}
         onClose={() => setIsChooseCardOpen(false)}
         onConfirm={handleCardSelect}

@@ -7,11 +7,11 @@ import { useLogin } from "../src/hooks/useLogin";
 const mocks = vi.hoisted(() => ({
   privy: { ready: true, authenticated: false, user: { id: "account-a" } },
   getAccessToken: vi.fn(), login: vi.fn(), logout: vi.fn(),
-  exchange: vi.fn(), gems: vi.fn(), deck: vi.fn(), replace: vi.fn(),
+  exchange: vi.fn(), deck: vi.fn(), replace: vi.fn(),
 }));
 vi.mock("@privy-io/react-auth", () => ({ usePrivy: () => ({ ...mocks.privy, login: mocks.login, logout: mocks.logout, getAccessToken: mocks.getAccessToken }) }));
 vi.mock("next/router", () => ({ useRouter: () => ({ replace: mocks.replace }) }));
-vi.mock("../src/api/auraServer", () => ({ loginWithPrivy: mocks.exchange, getUserGems: mocks.gems, getUserDeck: mocks.deck }));
+vi.mock("../src/api/auraServer", () => ({ loginWithPrivy: mocks.exchange, getUserDeck: mocks.deck }));
 const wrapper = ({ children }: { children: React.ReactNode }) => <StrictMode><UserProvider>{children}</UserProvider></StrictMode>;
 const session = { token: "aura-jwt", userId: 42, name: "Test Player", chainId: "bsc-testnet", loginType: "email" };
 
@@ -24,7 +24,6 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.getAccessToken.mockResolvedValue("privy-token");
   mocks.exchange.mockResolvedValue(session);
-  mocks.gems.mockResolvedValue([]);
   mocks.deck.mockResolvedValue([1, 2, 3]);
   mocks.logout.mockResolvedValue(undefined);
   localStorage.clear();
@@ -37,6 +36,8 @@ test("restores a direct battle visit and deduplicates three controls under Stric
   await waitFor(() => expect(result.current.every((login) => login.user?.userId === 42)).toBe(true));
   expect(mocks.exchange).toHaveBeenCalledExactlyOnceWith("privy-token", "bsc-testnet");
   expect(result.current[0].user?.deck).toEqual([1, 2, 3]);
+  expect(mocks.deck).toHaveBeenCalledExactlyOnceWith("aura-jwt");
+  expect(result.current[0].user).not.toHaveProperty("gems");
 });
 
 test("shares failure without automatic retries and retries from any control", async () => {

@@ -2,7 +2,7 @@ import { useEffect, useCallback, useSyncExternalStore } from "react";
 import { useRouter } from "next/router";
 import { usePrivy } from "@privy-io/react-auth";
 import { useUser } from "../context/UserContext";
-import { getUserDeck, getUserGems, loginWithPrivy } from "../api/auraServer";
+import { getUserDeck, loginWithPrivy } from "../api/auraServer";
 
 const CONTEST_CHAIN_ID = "bsc-testnet";
 export const POST_LOGIN_BATTLE_ROUTE = "/battle";
@@ -55,10 +55,7 @@ export function useLogin({ redirectTo = null, autoProcess = true }: UseLoginOpti
       if (!response.token || response.token === "privy-auth-token" || !response.userId) {
         throw new Error("The game server did not return a valid account session.");
       }
-      const [gems, deck] = await Promise.all([
-        getUserGems(response.token),
-        getUserDeck(response.token),
-      ]);
+      const deck = await getUserDeck(response.token);
       // A logout or account change invalidates all outstanding requests.
       if (generation !== requestGeneration) return;
       sessionAccount = privyUser.id;
@@ -69,7 +66,6 @@ export function useLogin({ redirectTo = null, autoProcess = true }: UseLoginOpti
         name: response.name,
         walletAddress: response.walletAddress || undefined,
         deck,
-        gems,
         loginType: response.loginType,
         email: response.email,
         avatarUrl: response.avatarUrl,

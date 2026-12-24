@@ -6,8 +6,6 @@ import { useUser } from "../context/UserContext"
 import { useViewportRequirements } from "../context/ViewportRequirementsContext"
 import {
   getUserDeck,
-  getUserGems,
-  GemItem,
   getActiveTradeOrders,
   getUserTradeOrders
 } from "../api/auraServer"
@@ -37,8 +35,6 @@ export default function PlatformPage() {
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false)
   const [selectedTrade, setSelectedTrade] = useState<any>(null)
   const [deck, setDeck] = useState<number[]>([])
-  const [gems, setGems] = useState<GemItem[]>([])
-  const [deckLoading, setDeckLoading] = useState(false)
   const [trades, setTrades] = useState<any[]>([])
   const [tradesLoading, setTradesLoading] = useState(false)
   const [tradesError, setTradesError] = useState<string | null>(null)
@@ -47,16 +43,11 @@ export default function PlatformPage() {
   // 取得目前牌組與卡片資訊
   useEffect(() => {
     if (!user?.token) return
-    setDeckLoading(true)
-    Promise.all([getUserDeck(user.token), getUserGems(user.token)])
-      .then(([deckData, gemsData]) => {
-        setDeck(deckData)
-        setGems(gemsData)
-      })
+    getUserDeck(user.token)
+      .then(setDeck)
       .catch(() => {
         // Handle error silently
       })
-      .finally(() => setDeckLoading(false))
   }, [user?.token])
 
   // 獲取交易訂單
@@ -72,29 +63,15 @@ export default function PlatformPage() {
       return
     }
 
-    // 將 tokenId 轉換為 gem metadata 的輔助函數
-    const getGemMetadata = (tokenId: number): { name: string; image: string } => {
-      const gem = gems.find((g) => g.id === tokenId)
-      // 使用 getCardImagePath 來處理升級卡片
-      const imagePath = getCardImagePath(tokenId)
-
-      if (gem && gem.metadata) {
-        return {
-          name: gem.metadata.name || `Card ${tokenId}`,
-          image: imagePath,
-        }
-      }
-      // 默認值
-      return {
-        name: `Card ${tokenId}`,
-        image: imagePath,
-      }
-    }
+    const getCardMetadata = (tokenId: number): { name: string; image: string } => ({
+      name: `Card #${tokenId}`,
+      image: getCardImagePath(tokenId),
+    })
 
     // 將 TradeOrder 轉換為 TradeCard 格式
     const convertTradeOrderToCardFormat = (order: TradeOrder): any => {
-      const youGetMetadata = getGemMetadata(order.offeredTokenId)
-      const youGiveMetadata = order.wantedTokenIds.map((tokenId: number) => getGemMetadata(tokenId))
+      const youGetMetadata = getCardMetadata(order.offeredTokenId)
+      const youGiveMetadata = order.wantedTokenIds.map((tokenId: number) => getCardMetadata(tokenId))
 
       // 格式化地址
       const formatAddress = (addr: string) => {
@@ -141,11 +118,11 @@ export default function PlatformPage() {
     } finally {
       setTradesLoading(false)
     }
-  }, [activeTab, walletAddress, gems])
+  }, [activeTab, walletAddress, user?.chainId])
 
-  // 當 tab 切換或 gems 數據更新時，重新獲取訂單
+  // 當 tab 或用戶資料更新時，重新獲取訂單
   useEffect(() => {
-    // 對於 history tab：只要有 walletAddress 就立即調用（不需要等待 gems，但 gems 載入後會重新轉換）
+    // 對於 history tab：只要有 walletAddress 就立即調用
     if (activeTab === "history") {
       console.log("walletAddress", walletAddress)
       if (walletAddress) {
@@ -156,12 +133,9 @@ export default function PlatformPage() {
         setTradesLoading(false)
       }
     } else if (activeTab === "market") {
-      // 對於 market tab：等待用戶資料載入完成即可（gems 可能為空）
-      if (!deckLoading) {
-        fetchTrades()
-      }
+      fetchTrades()
     }
-  }, [activeTab, walletAddress, gems, deckLoading, fetchTrades])
+  }, [activeTab, walletAddress, fetchTrades])
 
   const handleTradeCardClick = (tradeData: any) => {
     setSelectedTrade(tradeData)
