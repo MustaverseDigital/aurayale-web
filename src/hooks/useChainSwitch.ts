@@ -5,7 +5,6 @@ import { useUser } from '../context/UserContext';
 import {
   loginWithPrivy,
   loginWithPassword,
-  getUserGems,
   getUserDeck,
 } from '../api/auraServer';
 import type { SupportedChain } from '../types/auraServer';
@@ -76,15 +75,11 @@ export function useChainSwitch() {
       }
 
       // 重新載入用戶資料
-      const [gems, deck] = await Promise.all([
-        getUserGems(newToken),
-        getUserDeck(newToken),
-      ]);
+      const deck = await getUserDeck(newToken);
 
       // 更新 UserContext
       setUser({
         ...newUserData,
-        gems,
         deck,
       });
     } catch (e: any) {

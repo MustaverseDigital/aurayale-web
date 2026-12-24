@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import DeckComponent from "../components/DeckComponent";
 import CardSelectionComponent from "../components/CardSelectionComponent";
-import { getUserGems, getUserDeckView, getOwnedCards, editGemDeck, DeckRevisionConflict, GemItem } from "../api/auraServer";
+import { getUserDeckView, getOwnedCards, editGemDeck, DeckRevisionConflict, GemItem } from "../api/auraServer";
 import { Wallet, CornerDownLeft, Loader2 } from "lucide-react";
 import type { UserGemDeckResponse, UserInfo } from "../types/auraServer";
 import { useUser } from "../context/UserContext";
@@ -39,24 +39,19 @@ function DeckEditor({ user }: { user: UserInfo }) {
     async function load() {
       const view = await getUserDeckView(token);
       // The deck read may provision a starter collection on this chain.
-      if (view.deckRevision === undefined) {
-        const legacyGems = await getUserGems(token);
-        if (active) setGems(legacyGems);
-      } else {
-        const owned = await getOwnedCards(token);
-        const cards = owned.map(card => ({
-          id: card.definition.legacyGemId ?? card.cardId,
-          userCardId: card.id,
-          gameKey: card.definition.gameKey,
-        }));
-        if (!active) return;
-        setOwnedByDefinition(new Map(cards.map(card => [card.id, card.userCardId])));
-        setGems(cards.map(card => ({
-          id: card.id, quantity: 1,
-          metadata: { name: card.gameKey, image: "", description: "" },
-        })));
-      }
-      if (active) setDeck(view);
+      const owned = await getOwnedCards(token);
+      const cards = owned.filter(card => view.deckRevision !== undefined || card.definition.legacyGemId !== null).map(card => ({
+        id: card.definition.legacyGemId ?? card.cardId,
+        userCardId: card.id,
+        gameKey: card.definition.gameKey,
+      }));
+      if (!active) return;
+      setOwnedByDefinition(new Map(cards.map(card => [card.id, card.userCardId])));
+      setGems(cards.map(card => ({
+        id: card.id, quantity: 1,
+        metadata: { name: card.gameKey, image: "", description: "" },
+      })));
+      setDeck(view);
     }
     void load().catch(e => {
       if (active) setError(e.message);

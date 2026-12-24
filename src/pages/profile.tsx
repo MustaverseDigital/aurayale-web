@@ -4,7 +4,7 @@ import {
   confirmBindWallet,
   unbindWallet,
 } from "../api/auraServer";
-import { getUserDeck, getUserGems, GemItem } from "../api/auraServer";
+import { getUserDeck } from "../api/auraServer";
 import { useRouter } from "next/router";
 import { useUser } from "../context/UserContext";
 import { LogOut } from "lucide-react";
@@ -18,7 +18,6 @@ export default function ProfilePage() {
   const [bindError, setBindError] = useState("");
   const [bindSuccess, setBindSuccess] = useState("");
   const [deck, setDeck] = useState<number[]>([]);
-  const [gems, setGems] = useState<GemItem[]>([]);
   const [deckLoading, setDeckLoading] = useState(false);
   const [deckError, setDeckError] = useState("");
   const router = useRouter();
@@ -79,11 +78,8 @@ export default function ProfilePage() {
   useEffect(() => {
     if (!user?.token) return;
     setDeckLoading(true);
-    Promise.all([getUserDeck(user.token), getUserGems(user.token)])
-      .then(([deck, gems]) => {
-        setDeck(deck);
-        setGems(gems);
-      })
+    getUserDeck(user.token)
+      .then(setDeck)
       .catch((e) => {
         setDeckError(e.message);
       })

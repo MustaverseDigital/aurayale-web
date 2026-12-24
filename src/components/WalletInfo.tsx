@@ -1,7 +1,8 @@
 import { Copy, Wallet, Plus, User } from "lucide-react"
 import { useUser } from "../context/UserContext"
 import { useEffect, useState } from "react"
-import { getUserGems, GemItem } from "../api/auraServer"
+import { getOwnedCards } from "../api/auraServer"
+import type { OwnedCard } from "../types/auraServer"
 import { useAccount } from "wagmi"
 import { useRouter } from "next/router"
 import { usePrivy, useWallets } from "@privy-io/react-auth"
@@ -13,21 +14,20 @@ export function WalletInfo() {
   const { user: privyUser, connectWallet, createWallet } = usePrivy();
   const { wallets } = useWallets();
   const router = useRouter()
-  const [gems, setGems] = useState<GemItem[]>([])
-  const [totalCards, setTotalCards] = useState(0)
+  const [cards, setCards] = useState<OwnedCard[]>([])
+  const totalCards = cards.length
 
   useEffect(() => {
+    let active = true
+    setCards([])
     if (user?.token && user.token !== "privy-auth-token") {
-      getUserGems(user.token)
-        .then((gemsData) => {
-          setGems(gemsData)
-          const total = gemsData.reduce((sum, gem) => sum + gem.quantity, 0)
-          setTotalCards(total)
-        })
+      getOwnedCards(user.token)
+        .then((ownedCards) => { if (active) setCards(ownedCards) })
         .catch(() => {
           // Handle error silently
         })
     }
+    return () => { active = false }
   }, [user?.token])
 
   // Priority: User context address (from Privy) -> Privy wallet address -> Wagmi connected address
@@ -84,9 +84,9 @@ export function WalletInfo() {
       </div>
       <div className="text-right shrink-0 ml-2">
         <div className="w-10 h-14 sm:w-12 sm:h-16 bg-white rounded border border-[#050505] mb-2 shadow-[0_5px_14px_rgba(0,0,0,0.16)]">
-          {gems.length > 0 && (
+          {cards.length > 0 && (
             <img
-              src={getCardImagePath(gems[0].id)}
+              src={getCardImagePath(cards[0].definition.legacyGemId ?? cards[0].cardId)}
               alt="card"
               className="w-full h-full object-contain"
             />

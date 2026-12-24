@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useMemo } from "react"
 import { X, Loader2, Repeat2 } from "lucide-react"
 import { ChooseCardModal } from "./ChooseCardModal"
 import { useUser } from "../context/UserContext"
-import { getUserGems, getUserDeck, getUserTradeOrders, GemItem } from "../api/auraServer"
+import { getOwnedCards, getUserDeck, getUserTradeOrders } from "../api/auraServer"
 import { useCreateTradeOrder } from "../hooks/useTradeOrder"
 import { useWallets, usePrivy } from "@privy-io/react-auth"
 import { useAccount, useSwitchChain } from "wagmi"
@@ -29,7 +29,6 @@ export function CreateTradeModal({ isOpen, onClose, onSuccess }: CreateTradeModa
   const [isChooseModalOpen, setIsChooseModalOpen] = useState(false)
   const [choosingFor, setChoosingFor] = useState<"give" | "get">("give")
   const [userOwnedCards, setUserOwnedCards] = useState<Card[]>([])
-  const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   // No longer needed with useActiveWallet logic
   // const [pendingTransaction, setPendingTransaction] = useState<{ offeredTokenId: bigint; wantedTokenIds: bigint[] } | null>(null)
@@ -93,7 +92,7 @@ export function CreateTradeModal({ isOpen, onClose, onSuccess }: CreateTradeModa
       const id = (i + 1).toString()
       return {
         id,
-        name: `Card ${id}`,
+        name: `Card #${id}`,
         image: getCardImagePath(i + 1),
         quantity: 0,
       }
@@ -110,7 +109,7 @@ export function CreateTradeModal({ isOpen, onClose, onSuccess }: CreateTradeModa
       const cardId = level === 0 ? baseId : level * 100 + baseId
       return {
         id: cardId.toString(),
-        name: `Card ${baseId}`,
+        name: `Card #${cardId}`,
         image: getCardImagePath(cardId),
         quantity: 0,
       }
@@ -146,25 +145,36 @@ export function CreateTradeModal({ isOpen, onClose, onSuccess }: CreateTradeModa
     }
   }, [isOpen, user?.token, walletAddress])
 
-  // Fetch user gems from API for "you give" selection
   useEffect(() => {
+    setUserOwnedCards([])
+    setYouGiveCard(null)
+    setYouGetCards([])
+    setIsChooseModalOpen(false)
+  }, [user?.token])
+
+  // Fetch owned cards from API for "you give" selection
+  useEffect(() => {
+    let active = true
     if (isOpen && user?.token) {
-      setLoading(true)
-      getUserGems(user.token)
-        .then((gems: GemItem[]) => {
-          const cards: Card[] = gems.map((gem) => ({
-            id: gem.id.toString(),
-            name: gem.metadata?.name || `Card ${gem.id}`,
-            image: getCardImagePath(gem.id),
-            quantity: gem.quantity,
-          }))
+      getOwnedCards(user.token)
+        .then((ownedCards) => {
+          if (!active) return
+          const cards: Card[] = ownedCards.filter((card) => card.definition.legacyGemId !== null).map((card) => {
+            const id = String(card.definition.legacyGemId)
+            return {
+              id,
+              name: `Card #${id}`,
+              image: getCardImagePath(id),
+              quantity: 1,
+            }
+          })
           setUserOwnedCards(cards)
         })
         .catch(() => {
           // Handle error silently
         })
-        .finally(() => setLoading(false))
     }
+    return () => { active = false }
   }, [isOpen, user?.token])
 
   // Determine which cards to show based on choosingFor, and filter out already ordered cards (for "give") or the selected "give" card (for "get")
@@ -443,6 +453,7 @@ export function CreateTradeModal({ isOpen, onClose, onSuccess }: CreateTradeModa
       </div>
 
       <ChooseCardModal
+        key={user?.token}
         isOpen={isChooseModalOpen}
         onClose={() => setIsChooseModalOpen(false)}
         onConfirm={handleCardSelected}

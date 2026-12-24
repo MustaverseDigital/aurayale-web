@@ -189,11 +189,6 @@ export interface UserProfileErrorResponse {
 }
 
 /**
- * 獲取用戶寶石回應
- */
-export type UserGemsResponse = GemItem[];
-
-/**
  * 獲取用戶寶石牌組回應
  */
 export interface UserGemDeckResponse {
@@ -233,7 +228,6 @@ export interface UserInfo {
   name?: string;
   walletAddress?: string;
   deck?: number[];
-  gems?: GemItem[];
   loginType?: LoginType; // 登入類型
   email?: string | null; // 來自 Privy 的 email（Google / email 登入）
   avatarUrl?: string | null; // 來自 Privy 的頭像

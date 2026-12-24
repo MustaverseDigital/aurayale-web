@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("../webgl-release.json", () => ({ default: { get accountEnabled() { return mocks.accountEnabled; } } }));
 vi.mock("@privy-io/react-auth", () => ({ usePrivy: () => ({ ready: true, authenticated: mocks.authenticated, user: { id: "battle-account" }, getAccessToken: async () => "privy-token", login: vi.fn(), logout: vi.fn() }) }));
 vi.mock("next/router", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }));
-vi.mock("../src/api/auraServer", () => ({ loginWithPrivy: mocks.exchange, getUserGems: async () => [], getUserDeck: async () => [1, 2, 3] }));
+vi.mock("../src/api/auraServer", () => ({ loginWithPrivy: mocks.exchange, getUserDeck: async () => [1, 2, 3] }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock("react-unity-webgl", () => ({ Unity: () => <canvas data-testid="unity" />, useUnityContext: () => ({ unityProvider: {}, isLoaded: true, loadingProgression: 1, sendMessage: mocks.sendMessage }) }));
 vi.mock("../src/hooks/useUnityBuildVersion", () => ({ useUnityBuildVersion: () => mocks.version() }));
