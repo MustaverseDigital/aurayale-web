@@ -47,3 +47,4 @@ yarn-error.log*
 /public/Build/Build.data.unityweb
 /public/Build/Build.framework.unityweb
 /public/Build/Build.wasm.unityweb
+/public/PlaytestBuild/

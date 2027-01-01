@@ -43,6 +43,12 @@ const nextConfig = {
         { key: "Service-Worker-Allowed", value: "/exhibition" },
         { key: "Cache-Control", value: "no-store, must-revalidate" },
       ] },
+      { source: "/PlaytestBuild/:buildId(\\d{8}-\\d{4}-[^/]+)/:file*", headers: [
+        { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+      ] },
+      { source: "/PlaytestBuild/version.json", headers: [
+        { key: "Cache-Control", value: "no-store, must-revalidate" },
+      ] },
       { source: "/ExhibitionBuild/:buildId(\\d{8}-\\d{4}-[^/]+)/:file*", headers: [
         { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
       ] },
@@ -50,7 +56,7 @@ const nextConfig = {
         { key: "Cache-Control", value: "no-store, must-revalidate" },
       ] },
       {
-        source: "/:dir(Build|ExhibitionBuild)/:file*.unityweb",
+        source: "/:dir(Build|ExhibitionBuild|PlaytestBuild)/:file*.unityweb",
         headers: [{ key: "Content-Encoding", value: "br" }],
       },
       {

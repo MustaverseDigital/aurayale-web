@@ -36,7 +36,7 @@ function brotliAsset(file, kind) {
 
 const BUILD_ID_PATTERN = /^\d{8}-\d{4}-[a-z0-9]+$/;
 
-function inspectUnityBuild(source, { publicBuild, now, exhibition = false }) {
+function inspectUnityBuild(source, { publicBuild, now, exhibition = false, playtest = false }) {
   const root = path.resolve(source);
   const srcDir = fs.existsSync(path.join(root, "Build")) ? path.join(root, "Build") : root;
   const files = fs.readdirSync(srcDir);
@@ -68,6 +68,8 @@ function inspectUnityBuild(source, { publicBuild, now, exhibition = false }) {
   if (fs.existsSync(streamingSource)) hashTree(streamingSource);
   const metadataFile = path.join(outputRoot, "aurayale-build.json");
   const metadata = fs.existsSync(metadataFile) ? JSON.parse(fs.readFileSync(metadataFile, "utf8")) : {};
+  if (playtest !== (metadata.authMode === "playtest"))
+    throw new Error("Playtest builds require a dedicated playtest destination");
   if (exhibition) {
     if (metadata.exhibition !== true || metadata.authMode !== "local")
       throw new Error("Exhibition builds must declare exhibition=true and authMode=local");
@@ -78,7 +80,7 @@ function inspectUnityBuild(source, { publicBuild, now, exhibition = false }) {
   }
   // A desktop and ASTC build can occasionally have byte-identical code/framework
   // files. Keep their immutable directories distinct even in that edge case.
-  hash.update(exhibition ? "exhibition" : "account");
+  hash.update(playtest ? "playtest" : exhibition ? "exhibition" : "account");
   hash.update(metadata.variant || "legacy");
   hash.update(metadata.textureCompression || "unknown");
   const stamp = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(now).replace(/[-: ]/g, "");
@@ -134,6 +136,18 @@ function publishVersion(version, { publicBuild, keep, activeBuildIds }) {
     .reverse();
   for (const name of previous.slice(Math.max(0, retainedBuildCount - activeBuildIds.size)))
     fs.rmSync(path.join(publicBuild, name), { recursive: true });
+}
+
+export function stagePlaytest(source) {
+  const publicBuild = path.resolve("public/PlaytestBuild");
+  const prepared = inspectUnityBuild(source, { publicBuild, now: new Date(), playtest: true });
+  const { buildId, metadata } = prepared;
+  if (metadata.variant !== "mobile-astc" || metadata.textureCompression !== "astc" || !metadata.textureAudit)
+    throw new Error("Expected audited MobileASTC playtest");
+  materialiseUnityBuild(prepared, publicBuild);
+  const version = { buildId, authMode: "playtest", textureCompression: "astc", builtAt: metadata.builtAt };
+  publishVersion(version, { publicBuild, keep: 3, activeBuildIds: new Set([buildId]) });
+  return version;
 }
 
 function validateKeep(keep) {

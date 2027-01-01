@@ -13,8 +13,8 @@ export default function App(props: AppProps) {
   useEffect(() => {
     applyStoredLocale();
     // A full document navigation also releases SDKs from a preceding account page.
-    if (props.router.pathname === '/exhibition' && document.querySelector('script[data-aurayale-ads]'))
-      window.location.replace('/exhibition');
+    if (['/exhibition', '/playtest'].includes(props.router.pathname) && document.querySelector('script[data-aurayale-ads]'))
+      window.location.replace(window.location.href);
   }, [props.router.pathname]);
   if (props.router.pathname === '/dropmatch') {
     return <props.Component {...props.pageProps} />;
@@ -54,7 +54,7 @@ export default function App(props: AppProps) {
         />
         <meta name="twitter:image" content="https://www.mustaversegames.xyz/images/og-cover.png" />
     </Head>
-    {props.router.pathname === '/exhibition'
+    {['/exhibition', '/playtest'].includes(props.router.pathname)
       ? <ViewportRequirementsProvider><props.Component {...props.pageProps} /></ViewportRequirementsProvider>
       : <AccountApp {...props} />}
   </>;
