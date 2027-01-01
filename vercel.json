@@ -54,6 +54,15 @@
       ]
     },
     {
+      "source": "/PlaytestBuild/:buildId([0-9]{8}-[0-9]{4}-[^/]+)/:file*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/ExhibitionBuild/:buildId([0-9]{8}-[0-9]{4}-[^/]+)/:file*",
       "headers": [
         {
@@ -63,11 +72,29 @@
       ]
     },
     {
+      "source": "/PlaytestBuild/version.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/ExhibitionBuild/version.json",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/PlaytestBuild/(.*\\.unityweb)",
+      "headers": [
+        {
+          "key": "Content-Encoding",
+          "value": "br"
         }
       ]
     },

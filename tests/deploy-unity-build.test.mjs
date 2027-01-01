@@ -167,3 +167,9 @@ test("exhibition imports require local-mode metadata and inventory all offline a
   expect(() => deployExhibitionBuildVariants(variants, { publicBuild: output })).toThrow("authMode=local");
   expect(JSON.parse(fs.readFileSync(path.join(output, "version.json"), "utf8"))).toEqual(version);
 });
+
+test("account build staging rejects the anonymous playtest player", () => {
+  variantFixture(source, {authMode:"playtest", variant:"mobile-astc", textureCompression:"astc"}, "playtest");
+  expect(() => deployUnityBuild(source, {publicBuild})).toThrow(/playtest/i);
+  expect(fs.existsSync(path.join(publicBuild, "version.json"))).toBe(false);
+});
